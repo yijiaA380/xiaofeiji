@@ -1,0 +1,1456 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>小飞机电竞</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#120a0a}
+body{background:#120a0a;color:#f4ece6;font:17px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+#app{max-width:520px;margin:0 auto;min-height:100vh;padding:0 0 100px;background:linear-gradient(180deg,#22100f 0,#160c0b 300px,#120a0a 100%)}
+.hd{display:flex;align-items:center;gap:10px;padding:18px 16px 8px}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#ee4b4b,#961d1d);display:grid;place-items:center;font-size:21px;box-shadow:0 8px 20px rgba(226,59,59,.35);user-select:none;flex:none}
+.brand{font-size:21px;font-weight:800;letter-spacing:.5px;background:linear-gradient(90deg,#ffe9b0,#f0c354 60%,#dfa93f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{padding:0 18px 6px;color:#b39a8f;font-size:14px}
+.card{background:linear-gradient(180deg,#2a1616,#201111);border:1px solid #3a2222;border-radius:16px;padding:16px;margin:12px 14px}
+.bigboss{font-size:32px;font-weight:900;letter-spacing:.5px;padding:6px 18px 2px;line-height:1.2;background:linear-gradient(90deg,#fff2ce,#f0c354);-webkit-background-clip:text;background-clip:text;color:transparent}
+.uidline{padding:0 18px 6px;color:#a48b80;font-size:13px;letter-spacing:.5px}
+.row1{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.who{font-size:22px;font-weight:800;color:#ffe9c4}
+.muted{color:#a48b80;font-size:14px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed #3a2525;font-size:15px}
+.line:last-child{border-bottom:0}
+.line b{font-weight:600;color:#f7e6d8}
+.k{color:#a48b80}
+.chip{font-size:12px;padding:3px 10px;border-radius:20px;background:#3a2222;color:#ffcf8a;border:1px solid #55302a;white-space:nowrap}
+.chip.warn{background:#4a1f1f;color:#ff9a9a;border-color:#6d2b2b}
+.chip.ok{background:#1f3a25;color:#8fe0a4;border-color:#2d5c39}
+.price{font-size:24px;font-weight:900;color:#f0c354}
+.price small{font-size:13px;font-weight:600;color:#a48b80;margin-left:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:13px;padding:13px 18px;font-size:17px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#f05a4a,#c9262b);color:#fff;box-shadow:0 8px 18px rgba(201,38,43,.3)}
+.btn:active{transform:translateY(1px)}
+.btn.gold{background:linear-gradient(135deg,#f7d074,#d9a23a);color:#2a1606;box-shadow:0 8px 18px rgba(217,162,58,.25)}
+.btn.ghost{background:#2a1717;color:#ffcf8a;border:1px solid #4a2b2b;box-shadow:none}
+.btn.off{background:#33221f;color:#8f7a6f;box-shadow:none}
+.btn.sm{padding:9px 14px;font-size:15px;border-radius:11px}
+.btn.block{display:flex;width:100%}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap}
+input,select,textarea{width:100%;background:#1b0f0f;border:1px solid #402626;border-radius:12px;color:#f7ece2;padding:13px 14px;font-size:17px;outline:none;font-family:inherit}
+textarea{min-height:82px;resize:vertical}
+label{display:block;font-size:14px;color:#b39a8f;margin:12px 0 6px}
+.svc{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px dashed #3a2525}
+.svc:last-child{border-bottom:0}
+.svc .nm{font-size:18px;font-weight:800;color:#ffe9c4}
+.svc .pr{font-size:14px;color:#a48b80;margin-top:2px}
+.svc .nm .tag{font-size:13px;font-weight:800;color:#ff5c7a;margin-left:8px}
+body.sk-black .svc .nm .tag{color:#f0c354}
+body.sk-white .svc .nm .tag{color:#c0262b}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:38px;height:38px;border-radius:11px;border:1px solid #4a2b2b;background:#2a1717;color:#ffcf8a;font-size:20px;font-weight:800;cursor:pointer}
+.stepper .n{min-width:30px;text-align:center;font-size:19px;font-weight:900;color:#f0c354}
+.total{display:flex;align-items:baseline;justify-content:space-between;padding:14px 0 4px}
+.total .t{color:#b39a8f;font-size:15px}
+.tips{padding:14px 18px;color:#8f7a6f;font-size:14px;text-align:center}
+.tips a{color:#f0c354;font-weight:700;text-decoration:none}
+.note{margin:12px 14px;padding:12px 14px;border-radius:12px;background:#3a2a12;border:1px solid #5a4520;color:#f3d79a;font-size:14px}
+.note.red{background:#3a1414;border-color:#5c2222;color:#ffb1b1}
+.note.ok{background:#14301c;border-color:#255033;color:#a8e6b8}
+.toolbar{display:flex;gap:8px;padding:6px 14px 2px;align-items:center}
+.searchwrap{position:relative;flex:1}
+.searchwrap input{padding-right:44px}
+.searchwrap .clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:#33201f;color:#ffcf8a;font-size:17px;line-height:1;cursor:pointer}
+.chips{display:flex;gap:8px;padding:10px 14px 2px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chipbtn{flex:none;padding:8px 14px;border-radius:20px;background:#221313;border:1px solid #3f2626;color:#c3aa9d;font-size:14px;font-weight:600;cursor:pointer}
+.chipbtn.on{background:linear-gradient(135deg,#f0c354,#d9a23a);color:#2a1606;border-color:transparent}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;pointer-events:none}
+.tabbar .inner{pointer-events:auto;width:100%;max-width:520px;display:flex;background:rgba(26,13,13,.96);backdrop-filter:blur(10px);border-top:1px solid #3a2222;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.tab{flex:1;text-align:center;padding:6px 2px;border-radius:12px;color:#9c8175;font-size:13px;font-weight:700;position:relative;cursor:pointer}
+.tab .ic{display:block;font-size:20px;line-height:1.2}
+.tab.on{color:#f0c354}
+.tab .bdg{position:absolute;top:0;right:50%;transform:translate(18px,0);min-width:18px;height:18px;border-radius:9px;background:#e23b3b;color:#fff;font-size:11px;font-weight:800;line-height:18px;padding:0 5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:6px 14px}
+.stat{background:linear-gradient(180deg,#2a1616,#201111);border:1px solid #3a2222;border-radius:15px;padding:14px}
+.stat .n{font-size:26px;font-weight:900;color:#f0c354;line-height:1.2}
+.stat .t{font-size:13px;color:#a48b80;margin-top:2px}
+.h1{font-size:19px;font-weight:800;padding:10px 18px 0;color:#ffe9c4}
+.back{width:38px;height:38px;border-radius:12px;background:#2a1717;border:1px solid #4a2b2b;color:#ffcf8a;display:grid;place-items:center;font-size:22px;cursor:pointer;flex:none}
+.dots{margin-left:auto;width:38px;height:38px;border-radius:12px;background:#2a1717;border:1px solid #4a2b2b;color:#ffcf8a;display:grid;place-items:center;font-size:20px;cursor:pointer}
+.actions{padding:6px 14px 20px}
+.toast{position:fixed;left:50%;bottom:130px;transform:translateX(-50%);background:rgba(20,10,10,.96);border:1px solid #55302a;color:#ffd9a1;padding:11px 18px;border-radius:12px;font-size:15px;font-weight:600;z-index:99;max-width:88%;text-align:center}
+.divider{height:8px}
+.center{text-align:center}
+.hint{color:#8f7a6f;font-size:13px;padding:8px 18px 0}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.5px}
+.skinrow{display:flex;gap:10px;margin-top:10px}
+.skin{flex:1;border-radius:13px;padding:12px 8px;text-align:center;font-size:14px;font-weight:700;border:2px solid transparent;cursor:pointer}
+.skin.on{border-color:#f0c354}
+.skin.s1{background:linear-gradient(135deg,#f05a4a,#961d1d);color:#fff}
+.skin.s2{background:#0a0a0a;color:#f0c354;border:1px solid #2e2e2e}
+.skin.s3{background:#fff;color:#c0262b;border:1px solid #d9dce1}
+.small{font-size:13px;color:#8f7a6f}
+.wrow{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px dashed #3a2525}
+.wrow:last-child{border-bottom:0}
+
+html:has(body.sk-black){background:#000}html:has(body.sk-white){background:#f4f5f7}html:has(body.sk-gold){background:#120a0a}
+
+/* ===== 皮肤：纯黑 ===== */
+body.sk-black{background:#000;color:#ececec}
+body.sk-black #app{background:#000;background:linear-gradient(180deg,#050505,#000 320px)}
+body.sk-black .card,body.sk-black .stat{background:linear-gradient(180deg,#0e0e0e,#090909);border-color:#242424}
+body.sk-black .brand{background:linear-gradient(90deg,#ffe6a0,#dfa93f);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.sk-black .sub,body.sk-black .muted,body.sk-black .k,body.sk-black .hint,body.sk-black .small,body.sk-black .uidline{color:#8a8a8a}
+body.sk-black .who{color:#f6e9cb}
+body.sk-black .h1{color:#f0c354}
+body.sk-black .bigboss{background:linear-gradient(90deg,#fff2ce,#e8b94a);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.sk-black .btn{background:linear-gradient(135deg,#f7d074,#c99632);color:#1a1203;box-shadow:0 8px 18px rgba(201,150,50,.18)}
+body.sk-black .btn.gold{background:linear-gradient(135deg,#f7d074,#c99632);color:#1a1203}
+body.sk-black .btn.ghost{background:#111;color:#f0c354;border:1px solid #2c2c2c;box-shadow:none}
+body.sk-black .btn.off{background:#141414;color:#6f6f6f;box-shadow:none}
+body.sk-black input,body.sk-black select,body.sk-black textarea{background:#0a0a0a;border:1px solid #2a2a2a;color:#ececec}
+body.sk-black .line{border-bottom-color:#1f1f1f}
+body.sk-black .line b{color:#e8e8e8}
+body.sk-black .svc{border-bottom-color:#1f1f1f}
+body.sk-black .svc .nm{color:#f6e9cb}
+body.sk-black .price,body.sk-black .stat .n,body.sk-black .stepper .n{color:#f0c354}
+body.sk-black .price small{color:#8a8a8a}
+body.sk-black .chip{background:#161616;color:#f0c354;border-color:#2e2e2e}
+body.sk-black .chip.warn{background:#2a1010;color:#ff9a9a;border-color:#4a1c1c}
+body.sk-black .chip.ok{background:#0f2417;color:#8fe0a4;border-color:#1c3f28}
+body.sk-black .chipbtn{background:#111;border-color:#2a2a2a;color:#9a9a9a}
+body.sk-black .chipbtn.on{background:linear-gradient(135deg,#f0c354,#d9a23a);color:#1a1203;border-color:transparent}
+body.sk-black .note{background:#1a1608;border-color:#3a3010;color:#f0d795}
+body.sk-black .note.red{background:#1f0d0d;border-color:#3a1818;color:#ffb1b1}
+body.sk-black .note.ok{background:#0d1c12;border-color:#1c3a25;color:#a8e6b8}
+body.sk-black .tabbar .inner{background:rgba(0,0,0,.97);border-top-color:#222}
+body.sk-black .tab{color:#777}
+body.sk-black .tab.on{color:#f0c354}
+body.sk-black .tab .bdg{background:#c99632;color:#1a1203}
+body.sk-black .back,body.sk-black .dots{background:#111;border-color:#2a2a2a;color:#f0c354}
+body.sk-black .searchwrap .clear{background:#1a1a1a;color:#f0c354}
+body.sk-black .stepper button{background:#111;border-color:#2a2a2a;color:#f0c354}
+body.sk-black .logo{background:#0c0c0c;border:1px solid #332a12;color:#f0c354;box-shadow:none}
+body.sk-black .total .t{color:#8a8a8a}
+body.sk-black .toast{background:rgba(10,10,10,.98);border-color:#333;color:#f0d795}
+body.sk-black .wrow{border-bottom-color:#1f1f1f}
+body.sk-black .skin.on{border-color:#f0c354}
+
+/* ===== 皮肤：白 ===== */
+body.sk-white{background:#f4f5f7;color:#1b1f24}
+body.sk-white #app{background:linear-gradient(180deg,#ffffff,#f2f4f7 320px)}
+body.sk-white .card,body.sk-white .stat{background:#fff;border-color:#e6e8ec;box-shadow:0 2px 10px rgba(16,24,40,.05)}
+body.sk-white .brand{background:linear-gradient(90deg,#c0262b,#e0533f);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.sk-white .sub,body.sk-white .muted,body.sk-white .k,body.sk-white .hint,body.sk-white .small,body.sk-white .uidline{color:#7a828c}
+body.sk-white .who{color:#12161b}
+body.sk-white .h1{color:#12161b}
+body.sk-white .bigboss{background:linear-gradient(90deg,#c0262b,#801c1c);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.sk-white .btn{background:linear-gradient(135deg,#f0564a,#c9262b);color:#fff;box-shadow:0 8px 18px rgba(201,38,43,.18)}
+body.sk-white .btn.gold{background:linear-gradient(135deg,#f7d074,#d9a23a);color:#3a2606}
+body.sk-white .btn.ghost{background:#fff;color:#c0262b;border:1px solid #f0c7c7;box-shadow:none}
+body.sk-white .btn.off{background:#eef0f3;color:#9aa3ad;box-shadow:none}
+body.sk-white input,body.sk-white select,body.sk-white textarea{background:#fff;border:1px solid #dcdfe4;color:#12161b}
+body.sk-white .line{border-bottom-color:#eceef2}
+body.sk-white .line b{color:#12161b}
+body.sk-white .svc{border-bottom-color:#eceef2}
+body.sk-white .svc .nm{color:#12161b}
+body.sk-white .price,body.sk-white .stat .n,body.sk-white .stepper .n{color:#c0262b}
+body.sk-white .price small{color:#7a828c}
+body.sk-white .chip{background:#f4f5f7;color:#b45309;border-color:#e6e8ec}
+body.sk-white .chip.warn{background:#fdecec;color:#c0262b;border-color:#f5c2c2}
+body.sk-white .chip.ok{background:#e9f7ee;color:#177245;border-color:#bfe3cc}
+body.sk-white .chipbtn{background:#f4f5f7;border-color:#e6e8ec;color:#4b5563}
+body.sk-white .chipbtn.on{background:linear-gradient(135deg,#f0c354,#d9a23a);color:#2a1606;border-color:transparent}
+body.sk-white .note{background:#fff9e8;border-color:#f0e0b2;color:#8a6d1f}
+body.sk-white .note.red{background:#fdecec;border-color:#f5c2c2;color:#a81f26}
+body.sk-white .note.ok{background:#eaf7ef;border-color:#bfe3cc;color:#177245}
+body.sk-white .tabbar .inner{background:rgba(255,255,255,.98);border-top-color:#e6e8ec}
+body.sk-white .tab{color:#8a9199}
+body.sk-white .tab.on{color:#c0262b}
+body.sk-white .tab .bdg{background:#e23b3b;color:#fff}
+body.sk-white .back,body.sk-white .dots{background:#fff;border-color:#e6e8ec;color:#c0262b}
+body.sk-white .searchwrap .clear{background:#eef0f3;color:#c0262b}
+body.sk-white .stepper button{background:#fff;border-color:#e6e8ec;color:#c0262b}
+body.sk-white .logo{background:linear-gradient(135deg,#ee4b4b,#961d1d);color:#fff;box-shadow:0 6px 16px rgba(226,59,59,.22)}
+body.sk-white .total .t{color:#7a828c}
+body.sk-white .toast{background:rgba(255,255,255,.99);border-color:#e6e8ec;color:#12161b;box-shadow:0 6px 20px rgba(16,24,40,.12)}
+body.sk-white .wrow{border-bottom-color:#eceef2}
+body.sk-white .skin.on{border-color:#c0262b}
+
+/* ===== 强制电脑版（地址加 #/PC 或 ?pc=1） ===== */
+html.forcepc body{min-width:1180px}
+html.forcepc #app{margin:0 0 0 240px;max-width:none;padding:0 36px 48px}
+html.forcepc .tabbar{left:0;right:auto;top:0;bottom:0;width:240px;background:rgba(26,13,13,.96)}
+html.forcepc body.sk-black .tabbar{background:#0a0a0a}
+html.forcepc body.sk-white .tabbar{background:#ffffff}
+html.forcepc .tabbar .inner{width:240px;max-width:240px;height:100vh;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:6px;padding:24px 14px;border-top:0;border-right:1px solid #3a2222;backdrop-filter:none}
+html.forcepc .tab{flex:none;display:flex;align-items:center;gap:12px;padding:13px 14px;font-size:16px;text-align:left}
+html.forcepc .tab.on{background:rgba(240,195,84,.12)}
+html.forcepc .tab .ic{font-size:21px}
+html.forcepc .tab .bdg{position:static;transform:none;margin-left:auto}
+html.forcepc .hd{padding:26px 0 8px}
+html.forcepc .sub,html.forcepc .uidline,html.forcepc .hint,html.forcepc .bigboss,html.forcepc .h1{padding-left:0;padding-right:0}
+html.forcepc .card{margin:14px 0}
+html.forcepc .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;align-items:start}
+html.forcepc .list .card{margin:0}
+html.forcepc .toolbar,html.forcepc .chips,html.forcepc .grid,html.forcepc .actions{padding-left:0;padding-right:0}
+html.forcepc .grid{grid-template-columns:repeat(4,1fr)}
+html.forcepc .skinrow{max-width:620px}
+html.forcepc body.sk-black .tabbar .inner{border-right-color:#222}
+html.forcepc body.sk-white .tabbar .inner{border-right-color:#e6e8ec}
+html.forcepc body.sk-white .tab.on{background:rgba(192,38,43,.08)}
+html.forcepc body.sk-black .tab.on{background:rgba(240,195,84,.1)}
+/* ===== 电脑版（宽屏自动切） ===== */
+@media (min-width:900px){
+  #app{margin:0 0 0 240px;max-width:none;padding:0 36px 48px}
+  .tabbar{left:0;right:auto;top:0;bottom:0;width:240px}
+  .tabbar .inner{width:240px;max-width:240px;height:100vh;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:6px;padding:24px 14px;border-top:0;border-right:1px solid #3a2222;backdrop-filter:none}
+  .tab{flex:none;display:flex;align-items:center;gap:12px;padding:13px 14px;font-size:16px;text-align:left}
+  .tab.on{background:rgba(240,195,84,.12)}
+  .tab .ic{font-size:21px}
+  .tab .bdg{position:static;transform:none;margin-left:auto}
+  .hd{padding:26px 0 8px}
+  .sub,.uidline,.hint,.bigboss,.h1{padding-left:0;padding-right:0}
+  .card{margin:14px 0}
+  .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;align-items:start}
+  .list .card{margin:0}
+  .toolbar,.chips,.grid,.actions{padding-left:0;padding-right:0}
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .skinrow{max-width:620px}
+  body.sk-black .tabbar .inner{border-right-color:#222}
+  body.sk-white .tabbar .inner{border-right-color:#e6e8ec}
+  .tabbar{background:rgba(26,13,13,.96)}
+  body.sk-black .tabbar{background:#0a0a0a}
+  body.sk-white .tabbar{background:#ffffff}
+  body.sk-white .tab.on{background:rgba(192,38,43,.08)}
+  body.sk-black .tab.on{background:rgba(240,195,84,.1)}
+}.svc.on{background:rgba(225,29,72,.09);border-radius:12px}
+.svc button[disabled]{opacity:.3}
+/* 我的 · 个人资料 */
+.merow{display:flex;align-items:center;gap:12px;margin:2px 0 6px}
+.meava{width:56px;height:56px;border-radius:50%;flex:0 0 56px;background:linear-gradient(135deg,#f7d074,#d9a23a);color:#2a1606;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;overflow:hidden;cursor:pointer}
+.meava img{width:100%;height:100%;object-fit:cover;display:block}
+.megrow{flex:1;min-width:0}
+.menick{font-size:19px;font-weight:800;color:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.merow[data-act]{cursor:pointer}
+.pmask{position:fixed;left:0;right:0;top:0;bottom:0;background:rgba(0,0,0,.62);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.psheet{width:100%;max-width:520px;max-height:88vh;overflow:auto;background:linear-gradient(180deg,#22100f,#160c0b);border:1px solid #3a2222;border-bottom:0;border-radius:18px 18px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
+body.sk-black .psheet{background:#0b0b0b;border-color:#242424}
+body.sk-white .psheet{background:#fff;border-color:#e6e8ec}
+.psheet .btn.block{margin-top:10px}
+/* 我的 · 我点的单 / 我接的单 */
+.myord{padding:12px 0;cursor:pointer}
+.myord + .myord{border-top:1px dashed #3a2525}
+.mosum{font-size:16px;font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mosub{margin-top:4px;font-size:13px}
+body.sk-black .myord + .myord{border-top-color:#1f1f1f}
+body.sk-white .myord + .myord{border-top-color:#eceef2}
+</style>
+</head>
+<body class="sk-gold">
+<div id="app"></div>
+<script>
+(function(){
+'use strict';
+
+/* ===== 常量 ===== */
+var ZONE='三角洲';
+var CATS=[
+  {key:'mg',name:'猛攻',items:[
+    {id:'mg100',w:'100W',price:0,once:true,tip:'一人只能点一次'},
+    {id:'mg200',w:'200W',price:0.2,tip:''},
+    {id:'mg500',w:'500W',price:0.4,tip:''},
+    {id:'mg1288',w:'1288W',price:1.2,tip:''}
+  ]},
+  {key:'pd',name:'跑刀',items:[
+    {id:'pd500',w:'500W',price:0.2,tip:''},
+    {id:'pd1000',w:'1000W',price:0.9,tip:''},
+    {id:'pd1288',w:'1288W',price:1,tip:''}
+  ]},
+  {key:'sh',name:'上号',items:[
+    {id:'sh1000',w:'1000W',price:0.9,tip:''},
+    {id:'sh1700',w:'1700W',price:1.5,tip:''}
+  ]},
+  {key:'yl',name:'娱乐',items:[
+    {id:'yl6red',w:'不出 6 格红不结单',price:1.2,tip:'没出满 6 格红不结束'},
+    {id:'yl3gold',w:'不出 2 个相同金不接单',price:2,tip:'没出 2 个相同的金就不结束这单'},
+    {id:'ylgold2',w:'老板指定金·不出一个不结单',price:1.3,tip:''},
+    {id:'ylgiant',w:'小小巨人单',price:2,tip:''},
+    {id:'yldragon',w:'游龙单',price:2,tip:''}
+  ]}
+];
+function goodsPriceText(it){ if(it.once) return it.price?('体验价 ¥'+money(it.price)):'体验价 0 元'; if(!it.price) return '面议'; return '¥'+money(it.price) }
+function allGoods(){
+  var out=[];
+  CATS.forEach(function(c){ c.items.forEach(function(it){ out.push({id:it.id,w:it.w,price:it.price,once:it.once,cat:c.name}) }) });
+  return out;
+}
+function usedOnce(acc){
+  var out={}, onceIds={};
+  allGoods().forEach(function(g){ if(g.once) onceIds[g.id]=1 });
+  orders.forEach(function(o){
+    if(o.del||o.owner!==acc||!o.goodsIds) return;
+    o.goodsIds.forEach(function(id){ if(onceIds[id]) out[id]=1 });
+  });
+  return out;
+}
+var SOURCES=['网页点单','QQ','微信','平台派单','熟人介绍','其他'];
+var PROGRESS=['待接单','进行中','已完成','已取消','售后'];
+var PAYS=['未收款','定金','部分收款','已收款','已退款'];
+var VERSION='W0.26';
+var FORCEPC=(function(){
+  var h=(location.hash||'').toLowerCase(), s=(location.search||'').toLowerCase(), p=(location.pathname||'').toLowerCase();
+  return /pc/.test(h)||/[?&]pc(=1|&|$)/.test(s)||/\/pc\/?$/.test(p);
+})();function applyPCZoom(){
+  var d=document.documentElement;
+  if(!FORCEPC){ d.style.zoom=''; return }
+  var vw=window.innerWidth||d.clientWidth||0;
+  d.style.zoom=(vw>0&&vw<900)?Math.max(0.40,vw/1180):'';
+}var PAGE=20;
+var MQTT_URL='wss://broker.emqx.io:8084/mqtt';
+var SYNC_TP='xfj/v2/r/';
+var SYNC_CID='w'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* ===== 存储（localStorage 不可用时退内存） ===== */
+var mem={};
+function load(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return mem[k]||null}}
+function save(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var KEY={u:'xfj_web_users',o:'xfj_web_orders',s:'xfj_web_session',skin:'xfj_web_skin',sync:'xfj_web_sync',wd:'xfj_web_withdraw'};
+
+var users=load(KEY.u);
+if(!users||!users.length){users=[{id:'U_ADMIN',account:'houtai',pwd:'houtai',role:'admin',nick:'后台'}]}
+var orders=load(KEY.o)||[];
+var session=load(KEY.s)||null;
+var withdraws=load(KEY.wd)||[];
+var skin=load(KEY.skin)||'gold';
+if(skin==='blue') skin='white';
+var SYNC=load(KEY.sync)||{room:'',auto:true};
+if(!SYNC.dels) SYNC.dels={};
+
+function saveUsers(){save(KEY.u,users)}
+function saveOrders(){save(KEY.o,orders)}
+function saveSession(){save(KEY.s,session)}
+function saveWithdraws(){save(KEY.wd,withdraws)}
+function saveSync(){save(KEY.sync,SYNC)}
+function ensureAdmin(){
+  if(!users.some(function(u){return u.id==='U_ADMIN'})){
+    users.unshift({id:'U_ADMIN',account:'houtai',pwd:'houtai',role:'admin',nick:'后台'});saveUsers();
+  }
+}
+ensureAdmin();
+
+var state={
+  tab:null, authMode:'login', adminOpen:false, cart:{}, tmp:{}, catKey:'mg',
+  keyword:'', src:'全部', expand:false, draft:null, limit:PAGE,
+  focus:null, taps:0, tapT:0, bonusOpen:false, detailId:null, editId:null,
+  syncMsg:'', syncing:false, importing:false, withdrawOpen:false, profileOpen:false
+};
+
+function meUser(){
+  if(!session) return null;
+  return users.filter(function(u){return u.id===session.id})[0]||null;
+}
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function money(n){n=Number(n)||0;return (Math.round(n*100)/100).toString()}
+function real(o){return Math.max(0,(Number(o.share)||0)+(Number(o.bonus)||0)-(Number(o.fineMoney)||0))}
+function today(){
+  var d=new Date(),p=function(n){return n<10?'0'+n:''+n};
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+}
+function nowStr(){
+  var d=new Date(),p=function(n){return n<10?'0'+n:''+n};
+  return (d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes());
+}
+function toast(msg){
+  var old=document.querySelector('.toast'); if(old) old.remove();
+  var el=document.createElement('div'); el.className='toast'; el.textContent=msg;
+  document.body.appendChild(el);
+  setTimeout(function(){ if(el.parentNode) el.remove() },1900);
+}
+function live(){ return orders.filter(function(o){return !o.del}) }
+function findOrder(id){ return orders.filter(function(o){return String(o.id)===String(id)})[0] }
+
+/* ===== 联机同步（MQTT 实时，房间 = 一个主题；整份台账快照保留在服务器，新进来的人马上收到） ===== */
+var mq={ws:null,open:false,rx:[],pid:0,seq:0,ping:null,retry:null,delay:2000,grace:null};
+var syncPushT=null;
+function syncTopic(){ return SYNC_TP+SYNC.room }
+function syncState(msg){ state.syncMsg=msg; }
+function mqUtf8Enc(s){
+  var b=[];
+  for(var i=0;i<s.length;i++){
+    var c=s.charCodeAt(i);
+    if(c<128) b.push(c);
+    else if(c<2048) b.push(192|(c>>6),128|(c&63));
+    else if(c>=0xD800&&c<0xDC00&&i+1<s.length){
+      var c2=s.charCodeAt(++i), cp=0x10000+((c-0xD800)<<10)+(c2-0xDC00);
+      b.push(240|(cp>>18),128|((cp>>12)&63),128|((cp>>6)&63),128|(cp&63));
+    } else b.push(224|(c>>12),128|((c>>6)&63),128|(c&63));
+  }
+  return b;
+}
+function mqUtf8Dec(u8){
+  var s='',i=0,n=u8.length;
+  while(i<n){
+    var c=u8[i++];
+    if(c<128) s+=String.fromCharCode(c);
+    else if(c>=192&&c<224) s+=String.fromCharCode(((c&31)<<6)|(u8[i++]&63));
+    else if(c>=224&&c<240) s+=String.fromCharCode(((c&15)<<12)|((u8[i++]&63)<<6)|(u8[i++]&63));
+    else { var cp=(((c&7)<<18)|((u8[i++]&63)<<12)|((u8[i++]&63)<<6)|(u8[i++]&63))-0x10000; s+=String.fromCharCode(0xD800+(cp>>10),0xDC00+(cp&1023)); }
+  }
+  return s;
+}
+function mqVarLen(n){ var o=[]; do{ var d=n%128; n=Math.floor(n/128); if(n>0) d|=128; o.push(d); }while(n>0); return o; }
+function mqStr(s){ var b=mqUtf8Enc(s); return [(b.length>>8)&255,b.length&255].concat(b); }
+function mqPkt(type, body){ return new Uint8Array([type].concat(mqVarLen(body.length), body)); }
+function mqSend(u8){ try{ if(mq.ws&&mq.ws.readyState===1){ mq.ws.send(u8.buffer); return true } }catch(e){} return false }
+function mqPublish(topic,text,retain){
+  if(!mq.open) return false;
+  return mqSend(mqPkt(retain?0x31:0x30, mqStr(topic).concat(mqUtf8Enc(text))));
+}
+function mqSubscribe(topic){
+  if(!mq.open) return false;
+  mq.pid=(mq.pid+1)&65535;
+  return mqSend(mqPkt(0x82, [(mq.pid>>8)&255, mq.pid&255].concat(mqStr(topic), [0])));
+}
+function snapObj(){
+  var dl=[], d=SYNC.dels||{};
+  Object.keys(d).forEach(function(k){ dl.push({id:k, at:d[k]||0}) });
+  return {v:2, from:SYNC_CID, t:Date.now(), orders:orders.slice(0,400), dels:dl};
+}
+function liveSig(list){
+  return (list||[]).filter(function(o){return o&&!o.del})
+    .map(function(o){return String(o.id)+':'+(Number(o.upd)||0)}).sort().join(',');
+}
+// 收到别人的快照：对方删的也删、改的按 upd 谁新用谁、没有的加进来
+function mergeSnap(snap){
+  if(!SYNC.dels) SYNC.dels={};
+  var dl=(snap.dels||[]).slice(), rd={};
+  (snap.orders||[]).forEach(function(ro){ if(ro&&ro.id!=null&&ro.del) dl.push({id:ro.id, at:Number(ro.upd)||0}) });
+  dl.forEach(function(d){
+    if(!d||d.id==null) return;
+    var k=String(d.id), at=Number(d.at)||0;
+    if(!SYNC.dels[k]||at>SYNC.dels[k]) SYNC.dels[k]=at;
+    if(at>(rd[k]||0)) rd[k]=at;
+  });
+  var map={}; orders.forEach(function(o){ map[String(o.id)]=o });
+  var changed=0;
+  (snap.orders||[]).forEach(function(ro){
+    if(!ro||ro.id==null) return;
+    var k=String(ro.id), u=Number(ro.upd)||0, tomb=SYNC.dels[k]||0;
+    if(ro.del){
+      var cur0=map[k];
+      if(cur0&&u>=(Number(cur0.upd)||0)){ delete map[k]; changed++ }
+      return;
+    }
+    if(tomb&&u<=tomb) return;
+    var cur=map[k];
+    if(!cur||u>(Number(cur.upd)||0)){ map[k]=ro; changed++ }
+  });
+  Object.keys(rd).forEach(function(k){
+    var cur=map[k]; if(!cur) return;
+    if((Number(cur.upd)||0)<=rd[k]){ delete map[k]; changed++ }
+  });
+  if(changed){
+    orders=Object.keys(map).map(function(k){return map[k]});
+    orders.sort(function(a,b){return Number(b.id)-Number(a.id)});
+    saveOrders();
+  }
+  saveSync();
+  return changed;
+}
+function mergeRemote(list){ return mergeSnap({orders:list}) }
+function onRemoteText(text){
+  var snap=null;
+  try{ snap=JSON.parse(text) }catch(e){ return }
+  if(!snap||snap.v!==2) return;
+  state.syncOkAt=Date.now();
+  if(snap.from===SYNC_CID) return;
+  if(snap.k==='hi'){ schedulePush(250+Math.floor(Math.random()*350)); return }
+  if(!snap.orders) return;
+  var n=mergeSnap(snap);
+  syncState('已同步 '+nowStr()+(n?('，更新 '+n+' 条'):''));
+  if(n) toast('同步到 '+n+' 条');
+  if(liveSig(orders)!==liveSig(snap.orders||[])) schedulePush(700+Math.floor(Math.random()*500));
+  render();
+}
+function sayHi(){
+  if(!SYNC.room||!mq.open) return false;
+  return mqPublish(syncTopic(), JSON.stringify({v:2,from:SYNC_CID,k:'hi'}), false);
+}
+function pushNow(silent){
+  if(!SYNC.room||!mq.open) return false;
+  var ok=mqPublish(syncTopic(), JSON.stringify(snapObj()), false);
+  if(ok){
+    state.syncOkAt=Date.now();
+    syncState('已上传 '+nowStr());
+    if(!silent&&state.tab==='me') render();
+  }
+  return ok;
+}
+function schedulePush(wait){
+  if(!SYNC.room) return;
+  if(syncPushT) return;
+  syncPushT=setTimeout(function(){ syncPushT=null; pushNow(true) }, wait||600);
+}
+function queuePush(){
+  if(!SYNC.room||!SYNC.auto) return;
+  if(!mq.open){ syncOpen(); return }
+  schedulePush(500);
+}
+function pullNow(silent){
+  if(!SYNC.room){ if(!silent) toast('先填房间码'); return }
+  if(!mq.open){ syncOpen(); if(!silent) toast('正在连接，马上同步'); return }
+  mqSubscribe(syncTopic());
+  sayHi();
+  if(!silent) toast('正在同步…');
+}
+function autoPull(){ if(SYNC.room) syncOpen() }
+function mqHandle(type, flags, body){
+  if(type===2){ // CONNACK
+    if(body[1]!==0){ mqDown(); return }
+    mq.open=true; mq.delay=2000;
+    mqSubscribe(syncTopic());
+    if(mq.ping) clearInterval(mq.ping);
+    mq.ping=setInterval(function(){ mqSend(new Uint8Array([0xC0,0x00])) },40000);
+    syncState('已连上 · 实时同步');
+    if(mq.grace) clearTimeout(mq.grace);
+    mq.grace=setTimeout(function(){ mq.grace=null; sayHi(); pushNow(true) },700);
+    render();
+    return;
+  }
+  if(type===3){ // PUBLISH
+    var qos=(flags>>1)&3, tl=(body[0]<<8)|body[1];
+    var topic=mqUtf8Dec(body.slice(2,2+tl));
+    var off=2+tl; if(qos>0) off+=2;
+    var text=mqUtf8Dec(body.slice(off));
+    if(topic===syncTopic()) onRemoteText(text);
+  }
+}
+function mqDown(){
+  mq.open=false;
+  var ws=mq.ws; mq.ws=null;
+  if(ws){ ws.onopen=ws.onmessage=ws.onclose=ws.onerror=null; try{ws.close()}catch(e){} }
+  if(mq.ping){ clearInterval(mq.ping); mq.ping=null }
+  if(mq.grace){ clearTimeout(mq.grace); mq.grace=null }
+  mq.rx=[];
+  if(!SYNC.room) return;
+  syncState('连接断了，正在重连…');
+  if(state.tab==='me') render();
+  if(mq.retry) return;
+  var wait=mq.delay||2000;
+  mq.delay=Math.min(15000, wait*2);
+  mq.retry=setTimeout(function(){ mq.retry=null; if(SYNC.room) syncOpen() }, wait);
+}
+function mqClose(resetDelay){
+  mq.seq++;
+  if(mq.grace){ clearTimeout(mq.grace); mq.grace=null }
+  if(mq.ping){ clearInterval(mq.ping); mq.ping=null }
+  mq.open=false; mq.rx=[];
+  var ws=mq.ws; mq.ws=null;
+  if(ws){ ws.onopen=ws.onmessage=ws.onclose=ws.onerror=null; try{ if(ws.readyState===1) ws.send(new Uint8Array([0xE0,0x00]).buffer); ws.close() }catch(e){} }
+  if(resetDelay){ mq.delay=2000 }
+}
+function syncClose(){
+  if(mq.retry){ clearTimeout(mq.retry); mq.retry=null }
+  if(syncPushT){ clearTimeout(syncPushT); syncPushT=null }
+  mqClose(true);
+}
+function syncOpen(){
+  if(!SYNC.room) return;
+  if(mq.ws&&(mq.ws.readyState===0||mq.ws.readyState===1)) return;
+  syncClose();
+  var my=++mq.seq;
+  syncState('正在连接…');
+  var ws;
+  try{ ws=new WebSocket(MQTT_URL,['mqtt']) }catch(e){ syncState('浏览器不支持联机'); return }
+  ws.binaryType='arraybuffer';
+  mq.ws=ws; mq.open=false; mq.rx=[];
+  ws.onopen=function(){
+    if(my!==mq.seq) return;
+    try{ ws.send(mqPkt(0x10, [0,4,77,81,84,84,4,2,0,60].concat(mqStr('xfjw_'+SYNC_CID))).buffer) }catch(e){}
+  };
+  ws.onmessage=function(ev){
+    if(my!==mq.seq) return;
+    var u8=new Uint8Array(ev.data);
+    for(var i=0;i<u8.length;i++) mq.rx.push(u8[i]);
+    while(mq.rx.length>=2){
+      var mult=1, rem=0, idx=1, full=false;
+      while(idx<mq.rx.length&&idx<=5){
+        var d=mq.rx[idx++]; rem+=(d&127)*mult; mult*=128;
+        if(!(d&128)){ full=true; break }
+      }
+      if(!full) return;
+      if(mq.rx.length<idx+rem) return;
+      var type=mq.rx[0]>>4, flags=mq.rx[0]&15;
+      var body=mq.rx.slice(idx,idx+rem);
+      mq.rx=mq.rx.slice(idx+rem);
+      mqHandle(type, flags, body);
+    }
+  };
+  ws.onclose=function(){ if(my!==mq.seq) return; mqDown() };
+  ws.onerror=function(){ if(my!==mq.seq) return; try{ws.close()}catch(e){} mqDown() };
+}
+
+/* ===== 业务动作 ===== */
+function viewOrdersFor(u){
+  var list=live().slice();
+  if(u.role==='boss'){ list=list.filter(function(o){return o.owner===u.account}) }
+  if(state.src!=='全部'){ list=list.filter(function(o){return (o.source||'')===state.src}) }
+  var kw=(state.keyword||'').trim();
+  if(kw){
+    list=list.filter(function(o){
+      return [o.boss,o.player,o.worker,o.uid,o.items,o.note].join(' ').indexOf(kw)>=0;
+    });
+  }
+  return list;
+}
+function createOrder(o){
+  var id=Date.now()+Math.floor(Math.random()*900);
+  var rec={id:id,uid:'XF'+String(id).slice(-6),owner:(o.owner||''),boss:o.boss||'',player:o.player||'',
+    items:o.items||'',type:o.type||'正常单',worker:o.worker||'',date:o.date||today(),
+    progress:o.progress||'待接单',pay:o.pay||'未收款',source:o.source||'网页点单',
+    goodsIds:o.goodsIds||[],price:Number(o.price)||0,share:Number(o.share)||0,bonus:0,bonusNote:'',
+    fine:'否',fineMoney:0,note:o.note||'',settled:false,del:false,upd:Date.now()};
+  orders.unshift(rec); saveOrders(); queuePush(); return rec;
+}
+function touch(o){ o.upd=Date.now(); saveOrders(); queuePush() }
+
+/* ===== 视图：登录 ===== */
+function viewLogin(){
+  var h='<div class="hd"><div class="logo" id="logo">✈</div><div class="brand" id="brand">小飞机电竞</div></div>';
+  h+='<div class="sub">电竞陪玩 · 放单派单台账 · 网页版 '+VERSION+'</div>';
+  var mine=users.filter(function(x){ return x.role!=='admin' });
+  if(mine.length){
+    h+='<div class="card"><div class="h1" style="padding:0 0 4px">一键登录</div>';
+    h+='<div class="tips" style="margin:-2px 0 6px">这个浏览器记住的账号，点一下直接进，不用输密码</div>';
+    mine.forEach(function(x){
+      h+='<button class="btn ghost block" style="margin-top:6px;text-align:left" data-act="quick-login" data-id="'+x.id+'">'
+        +(x.role==='worker'?'🛠 ':'👑 ')+esc(x.nick||x.account)+'　<small style="opacity:.6">'+esc(x.account)+'</small></button>';
+    });
+    h+='</div>';
+  }
+  if(state.authMode==='reg'){
+    h+='<div class="card"><div class="h1" style="padding:0 0 4px">注册账号</div>';
+    h+='<label>账号（用户名）</label><input value="'+esc(state.tmp.acc||'')+'" data-bind="acc" placeholder="2 个字以上">';
+    h+='<label>密码</label><input type="password" value="'+esc(state.tmp.pwd||'')+'" data-bind="pwd" placeholder="3 位以上">';
+    h+='<label>身份</label><div class="btnrow">';
+    h+='<button class="btn sm '+(state.tmp.role==='worker'?'ghost':'gold')+'" data-act="pick-role" data-v="boss">我是老板</button>';
+    h+='<button class="btn sm '+(state.tmp.role==='worker'?'gold':'ghost')+'" data-act="pick-role" data-v="worker">我是打手</button>';
+    h+='</div><div class="divider"></div>';
+    h+='<button class="btn block" data-act="do-register">注册并登录</button></div>';
+    h+='<div class="tips">已有账号？<a data-act="auth-mode" data-v="login">去登录</a></div>';
+  }else{
+    h+='<div class="card"><div class="h1" style="padding:0 0 4px">登录</div>';
+    h+='<label>账号</label><input value="'+esc(state.tmp.acc||'')+'" data-bind="acc" placeholder="你的用户名">';
+    h+='<label>密码</label><input type="password" value="'+esc(state.tmp.pwd||'')+'" data-bind="pwd" placeholder="你的密码">';
+    h+='<div class="divider"></div><button class="btn block" data-act="do-login">登 录</button></div>';
+    h+='<div class="tips">还没有账号？<a data-act="auth-mode" data-v="reg">注册一个</a></div>';
+  }
+  if(state.adminOpen){
+    h+='<div class="card" style="border-color:#7a4a2a"><div class="h1" style="padding:0 0 4px">后台登录</div>';
+    h+='<label>后台账号</label><input value="'+esc(state.tmp.acc2||'')+'" data-bind="acc2">';
+    h+='<label>后台密码</label><input type="password" value="'+esc(state.tmp.pwd2||'')+'" data-bind="pwd2">';
+    h+='<div class="divider"></div><div class="btnrow"><button class="btn gold" data-act="do-admin">进后台</button>';
+    h+='<button class="btn ghost" data-act="admin-close">收起</button></div></div>';
+  }
+  return h;
+}
+
+/* ===== 视图：点单 ===== */
+function viewOrder(u){
+  var cat=CATS.filter(function(c){return c.key===state.catKey})[0]||CATS[0];
+  var total=0;
+  allGoods().forEach(function(g){ total+=g.price*(Number(state.cart[g.id])||0) });
+  var oneMap=usedOnce(u.account);
+  var h='<div class="hd"><div class="logo">✈</div><div class="brand">点单</div></div>';
+  h+='<div class="sub">三角洲分区 · 选好直接下单，能多选</div>';
+  h+='<div class="chips">'+CATS.map(function(c){
+    return '<div class="chipbtn '+(cat.key===c.key?'on':'')+'" data-act="cat" data-v="'+c.key+'">'+c.name+'</div>';
+  }).join('')+'</div>';
+  h+='<div class="card">';
+  cat.items.forEach(function(it){
+    var n=Number(state.cart[it.id])||0;
+    var off=!!it.once&&(!!oneMap[it.id]||n>=1);
+    h+='<div class="svc'+(n>0?' on':'')+'"><div><div class="nm">'+esc(it.w)+'<span class="tag">'+goodsPriceText(it)+'</span></div>'+(it.tip?'<div class="pr">'+esc(it.tip)+'</div>':'')+'</div>';
+    h+='<div class="stepper"><button data-act="minus" data-k="'+it.id+'">−</button><div class="n">'+n+'</div><button data-act="plus" data-k="'+it.id+'"'+(off?' disabled':'')+'>+</button></div></div>';
+  });
+  h+='<div class="total"><div class="t">合计</div><div class="price">¥'+money(total)+'</div></div>';
+  h+='</div>';
+  h+='<div class="card"><label>老板名（谁的单）</label><input value="'+esc(state.tmp.boss||'')+'" data-bind="boss" placeholder="比如 老王">';
+  h+='<label>玩家昵称 / 联系方式</label><input value="'+esc(state.tmp.player||'')+'" data-bind="player" placeholder="游戏 ID 或微信">';
+  h+='<label>备注</label><textarea data-bind="note" placeholder="时间、要哪张图、要求…">'+esc(state.tmp.note||'')+'</textarea>';
+  h+='<div class="divider"></div><button class="btn block" data-act="submit-order">提交这一单</button></div>';
+  h+='<div class="hint">提交后打手在「接单」里就能看到；开了联机两边都会同步。体验单一人只能点一次。</div>';
+  return h;
+}
+
+/* ===== 视图：台账 ===== */
+function viewIndex(u){
+  var list=viewOrdersFor(u);
+  var waiting=list.filter(function(o){return o.progress==='待接单'}).length;
+  var title=u.role==='admin'?'放单台账':(u.role==='worker'?'接单台账':'我的单子');
+  var h='<div class="hd"><div class="logo">✈</div><div class="brand">'+title+'</div>';
+  h+='<div style="margin-left:auto;font-size:13px;color:#a48b80">共 '+list.length+' 单</div></div>';
+  if(u.role==='worker') h+='<div class="note">你当前是打手：只能接单，不能放单。</div>';
+  if(u.role==='admin') h+='<div class="note">后台视角：能放单、改单、发奖金、删单。</div>';
+  h+='<div class="toolbar"><div class="searchwrap"><input id="kw" value="'+esc(state.keyword)+'" data-bind="keyword" placeholder="搜老板名 / 玩家 / 单号 / 打手">';
+  if(state.keyword) h+='<button class="clear" data-act="clear-search">×</button>';
+  h+='</div>';
+  if(u.role==='admin') h+='<button class="btn sm gold" data-act="new-order">＋</button>';
+  h+='</div>';
+  h+='<div class="chips">'+['全部'].concat(SOURCES).map(function(s){
+    return '<div class="chipbtn '+(state.src===s?'on':'')+'" data-act="src" data-v="'+s+'">'+s+'</div>';
+  }).join('')+'</div>';
+  if(waiting) h+='<div class="hint">🔔 有 '+waiting+' 单在等接</div>';
+  if(!list.length){
+    h+='<div class="card center"><div class="muted">还没有单子</div>';
+    h+='<div class="divider"></div><div class="muted" style="font-size:15px">'+(u.role==='worker'?'等老板点单后会自动出现在这里':'去「点单」下一单试试')+'</div></div>';
+  }else{
+    h+='<div class="list">';
+    list.slice(0,state.limit).forEach(function(o){
+      var canTake=(u.role==='worker'&&o.progress==='待接单'&&!o.worker);
+      h+='<div class="card" data-act="open" data-id="'+o.id+'">';
+      h+='<div class="row1"><div class="who">'+esc(o.boss||'未填老板')+'</div><div class="chip '+(o.progress==='待接单'?'warn':(o.progress==='已完成'?'ok':''))+'">'+esc(o.progress)+'</div></div>';
+      h+='<div class="muted" style="margin:4px 0 8px">'+esc(o.items||'—')+' · '+esc(o.date)+' · '+(o.worker?('打手 '+esc(o.worker)):'还没人接')+'</div>';
+      h+='<div class="row1"><div class="price">¥'+money(o.price)+'<small>到账 ¥'+money(real(o))+'</small></div>';
+      if(canTake) h+='<button class="btn sm" data-act="take" data-id="'+o.id+'">⚡ 接这一单</button>';
+      h+='</div>';
+      if(Number(o.bonus)>0) h+='<div class="muted" style="margin-top:6px;color:#f0c354">🎁 奖金 ¥'+money(o.bonus)+'</div>';
+      h+='</div>';
+    });
+    h+='</div>';
+    h+='</div>';
+    if(list.length>state.limit) h+='<div class="actions"><button class="btn ghost block" data-act="more">加载更多（还有 '+(list.length-state.limit)+' 单）</button></div>';
+  }
+  return h;
+}
+
+/* ===== 视图：详情 ===== */
+function viewDetail(u){
+  var o=findOrder(state.detailId);
+  if(!o) return '<div class="hd"><div class="back" data-act="back">‹</div><div class="brand">单子不见了</div></div>';
+  var h='<div class="hd"><div class="back" data-act="back">‹</div><div class="brand">单子详情</div><div class="dots" data-act="expand">⋯</div></div>';
+  h+='<div class="bigboss">'+esc(o.boss||'未填老板')+'</div>';
+  h+='<div class="uidline">单号 <span class="mono">'+esc(o.uid||'—')+'</span>（点一下复制）</div>';
+  h+='<div class="card">';
+  h+='<div class="row1"><div class="price">¥'+money(o.price)+'</div><div class="chip '+(o.progress==='待接单'?'warn':(o.progress==='已完成'?'ok':''))+'">'+esc(o.progress)+'</div></div>';
+  h+='<div class="line"><span class="k">服务</span><b>'+esc(o.items||'—')+'</b></div>';
+  h+='<div class="line"><span class="k">打手</span><b>'+(o.worker?esc(o.worker):'还没人接')+'</b></div>';
+  h+='<div class="line"><span class="k">到账</span><b>¥'+money(real(o))+'</b></div>';
+  if(state.expand){
+    h+='<div class="line"><span class="k">老板名</span><b>'+esc(o.boss||'—')+'</b></div>';
+    h+='<div class="line"><span class="k">玩家 / 联系</span><b>'+esc(o.player||'—')+'</b></div>';
+    h+='<div class="line"><span class="k">类型</span><b>'+esc(o.type)+'</b></div>';
+    h+='<div class="line"><span class="k">日期</span><b>'+esc(o.date)+'</b></div>';
+    h+='<div class="line"><span class="k">收款</span><b>'+esc(o.pay)+'</b></div>';
+    h+='<div class="line"><span class="k">来源</span><b>'+esc(o.source)+'</b></div>';
+    h+='<div class="line"><span class="k">分成</span><b>¥'+money(o.share)+'</b></div>';
+    h+='<div class="line"><span class="k">奖金</span><b style="color:#f0c354">¥'+money(o.bonus)+(o.bonusNote?('（'+esc(o.bonusNote)+'）'):'')+'</b></div>';
+    h+='<div class="line"><span class="k">扣罚</span><b>'+(o.fine==='是'?('¥'+money(o.fineMoney)):'无')+'</b></div>';
+    h+='<div class="line"><span class="k">结算</span><b>'+(o.settled?'已结清':'未结清')+'</b></div>';
+    h+='<div class="line"><span class="k">备注</span><b>'+esc(o.note||'—')+'</b></div>';
+    h+='<div class="line"><span class="k">下单人</span><b>'+esc(o.owner||'—')+'</b></div>';
+  }else{
+    h+='<div class="muted center" style="padding-top:10px">点右上角 ⋯ 看全部信息</div>';
+  }
+  h+='</div>';
+
+  var canTake=(u.role==='worker'&&o.progress==='待接单'&&!o.worker);
+  var canHandle=(u.role==='worker'&&o.worker===u.account&&o.progress!=='已完成'&&o.progress!=='已取消');
+  var isAdmin=(u.role==='admin');
+  h+='<div class="actions"><div class="btnrow">';
+  if(canTake) h+='<button class="btn block" data-act="take" data-id="'+o.id+'">⚡ 接这一单</button>';
+  else if(u.role==='worker'&&o.worker&&!canHandle) h+='<button class="btn off block">已被 '+esc(o.worker)+' 接走</button>';
+  else if(canHandle) h+='<button class="btn block" data-act="progress" data-id="'+o.id+'">更新进度（现在是'+esc(o.progress)+'）</button>';
+  if(isAdmin){
+    h+='<button class="btn gold" data-act="bonus" data-id="'+o.id+'">🎁 发奖金</button>';
+    h+='<button class="btn ghost" data-act="edit" data-id="'+o.id+'">改这一单</button>';
+    h+='<button class="btn off" data-act="del" data-id="'+o.id+'">删掉这一单</button>';
+  }
+  if(canHandle||isAdmin) h+='<button class="btn ghost" data-act="pay" data-id="'+o.id+'">改收款（'+(o.pay||'未收款')+'）</button>';
+  h+='</div>';
+  if(state.bonusOpen&&isAdmin){
+    h+='<div class="card" style="margin:12px 0 0"><label>奖金金额</label><input inputmode="decimal" data-bind="bam" value="'+esc(state.tmp.bam||'')+'" placeholder="比如 20">';
+    h+='<label>原因</label><input data-bind="breason" value="'+esc(state.tmp.breason||'')+'" placeholder="比如 打得快">';
+    h+='<div class="divider"></div><div class="btnrow"><button class="btn gold" data-act="bonus-save" data-id="'+o.id+'">确认发</button><button class="btn ghost" data-act="bonus-cancel">取消</button></div></div>';
+  }
+  h+='</div>';
+  return h;
+}
+
+/* ===== 视图：结算（含模拟提现） ===== */
+function settleGroups(u){
+  var list=live();
+  if(u.role==='worker') list=list.filter(function(o){return o.worker===u.account});
+  var map={};
+  list.forEach(function(o){
+    if(!o.worker) return;
+    var g=map[o.worker]||(map[o.worker]={name:o.worker,n:0,todo:0,done:0,orders:[]});
+    g.n++; g.orders.push(o);
+    if(o.settled) g.done+=real(o); else g.todo+=real(o);
+  });
+  return Object.keys(map).map(function(k){return map[k]});
+}
+function viewSettle(u){
+  var h='<div class="hd"><div class="logo">✈</div><div class="brand">结算对账</div></div>';
+  var groups=settleGroups(u);
+  if(!groups.length){
+    h+='<div class="card center"><div class="muted">还没有打手接单</div></div>';
+    return h;
+  }
+  var mine=u.role==='worker'?groups[0]:null;
+  h+='<div class="list">';
+  groups.forEach(function(g){
+    h+='<div class="card">';
+    h+='<div class="row1"><div class="who">'+esc(g.name)+'</div><div class="chip '+(g.todo>0?'warn':'ok')+'">'+(g.todo>0?'未结清':'已结清')+'</div></div>';
+    h+='<div class="line"><span class="k">接单数</span><b>'+g.n+' 单</b></div>';
+    h+='<div class="line"><span class="k">待结（分成+奖金−扣罚）</span><b style="color:#ffcf8a">¥'+money(g.todo)+'</b></div>';
+    h+='<div class="line"><span class="k">已结</span><b>¥'+money(g.done)+'</b></div>';
+    if(u.role==='admin'&&g.todo>0){
+      h+='<div class="divider"></div><button class="btn gold block" data-act="settle-all" data-w="'+esc(g.name)+'">把 '+esc(g.name)+' 的 ¥'+money(g.todo)+' 全部结清</button>';
+    }
+    h+='</div>';
+  });
+
+  h+='</div>';
+
+  if(u.role==='worker'&&mine){
+    var wd=withdraws.filter(function(w){return w.worker===u.account});
+    var out=wd.reduce(function(s,w){return s+(Number(w.amount)||0)},0);
+    var bal=Math.max(0,mine.done-out);
+    h+='<div class="card"><div class="h1" style="padding:0 0 8px">我的钱包（模拟）</div>';
+    h+='<div class="line"><span class="k">已结清</span><b>¥'+money(mine.done)+'</b></div>';
+    h+='<div class="line"><span class="k">已提现</span><b>¥'+money(out)+'</b></div>';
+    h+='<div class="line"><span class="k">可提现</span><b style="color:#8fe0a4">¥'+money(bal)+'</b></div>';
+    h+='<div class="divider"></div><button class="btn block" data-act="withdraw-open">提 现</button>';
+    h+='<div class="hint" style="padding:8px 0 0">这是模拟提现：不接微信支付、不涉及真钱，只是在这张账上记一笔。</div>';
+    if(state.withdrawOpen){
+      h+='<div class="card" style="margin:12px 0 0"><label>提现金额</label><input inputmode="decimal" data-bind="wamt" value="'+esc(state.tmp.wamt||'')+'" placeholder="最多 '+money(bal)+'">';
+      h+='<div class="divider"></div><div class="btnrow"><button class="btn gold" data-act="withdraw-do">确认提现</button><button class="btn ghost" data-act="withdraw-cancel">取消</button></div></div>';
+    }
+    if(wd.length){
+      h+='<div class="divider"></div><div class="small">提现记录</div>';
+      wd.slice().reverse().slice(0,10).forEach(function(w){
+        h+='<div class="wrow"><span>'+esc(w.time)+'</span><span style="color:#8fe0a4">+ ¥'+money(w.amount)+'</span></div>';
+      });
+    }
+    h+='</div>';
+  }
+
+  if(u.role==='admin'){
+    h+='<div class="hint">结清后这些单会记成「已结清」，打手那边可提现数字才会涨。只是记账，不动真钱。</div>';
+  }
+  return h;
+}
+
+/* ===== 视图：统计 ===== */
+function viewStats(u){
+  var list=live().slice();
+  if(u.role==='boss') list=list.filter(function(o){return o.owner===u.account});
+  var t={n:list.length,wait:0,doing:0,done:0,money:0,real:0,bonus:0,shareMine:0};
+  list.forEach(function(o){
+    if(o.progress==='待接单') t.wait++;
+    else if(o.progress==='进行中') t.doing++;
+    else if(o.progress==='已完成') t.done++;
+    t.money+=Number(o.price)||0;
+    t.real+=real(o);
+    t.bonus+=Number(o.bonus)||0;
+    if(u.role==='worker'&&o.worker===u.account) t.shareMine+=real(o);
+  });
+  var h='<div class="hd"><div class="logo">✈</div><div class="brand">统计</div></div>';
+  h+='<div class="sub">'+(u.role==='worker'?'你接的单':'全部单子')+'的数据</div>';
+  h+='<div class="grid">';
+  h+='<div class="stat"><div class="n">'+t.n+'</div><div class="t">总单数</div></div>';
+  h+='<div class="stat"><div class="n">'+t.wait+'</div><div class="t">等接单</div></div>';
+  h+='<div class="stat"><div class="n">'+t.doing+'</div><div class="t">进行中</div></div>';
+  h+='<div class="stat"><div class="n">'+t.done+'</div><div class="t">已完成</div></div>';
+  h+='<div class="stat"><div class="n">¥'+money(t.money)+'</div><div class="t">单子总额</div></div>';
+  h+='<div class="stat"><div class="n">¥'+money(t.real)+'</div><div class="t">到账合计</div></div>';
+  h+='<div class="stat"><div class="n" style="color:#8fe0a4">¥'+money(t.bonus)+'</div><div class="t">奖金合计</div></div>';
+  if(u.role==='worker') h+='<div class="stat"><div class="n" style="color:#8fe0a4">¥'+money(t.shareMine)+'</div><div class="t">我的分成</div></div>';
+  h+='</div><div class="hint">到账 = 分成 + 奖金 − 扣罚</div>';
+  return h;
+}
+
+/* ===== 视图：我的（联机 / 皮肤 / 备份） ===== */
+function viewMe(u){
+  var h='<div class="hd"><div class="logo">✈</div><div class="brand">我的</div></div>';
+  var av=u.avatar||'';
+  var ini=String(u.nick||u.account||'飞').slice(0,1);
+  h+='<div class="card"><div class="merow" data-act="profile-open" style="margin:0">';
+  h+='<div class="meava">'+(av?'<img src="'+av+'" alt="头像">':esc(ini))+'</div>';
+  h+='<div class="megrow"><div class="menick">'+esc(u.nick||u.account)+'</div><div class="muted">账号 '+esc(u.account)+' · 点这里改头像和名字 ›</div></div>';
+  h+='</div></div>';
+  h+='<div class="card"><div class="line"><span class="k">账号</span><b>'+esc(u.account)+'</b></div>';
+  h+='<div class="line"><span class="k">身份</span><b>'+(u.role==='admin'?'后台管理员':(u.role==='worker'?'打手':'老板'))+'</b></div>';
+  h+='<div class="line"><span class="k">版本</span><b>网页版 '+VERSION+'</b></div>';
+  var mine=live().filter(function(o){return o.owner===u.account||(u.id&&o.owner===u.id)||(u.nick&&o.owner===u.nick)});
+  var took=live().filter(function(o){return o.worker===u.account||(u.nick&&o.worker===u.nick)});
+  var mineDone=mine.filter(function(o){return o.progress==='已完成'}).length;
+  var tookDone=took.filter(function(o){return o.progress==='已完成'}).length;
+  h+='<div class="line"><span class="k">我点的单</span><b>'+mine.length+' 单（已完成 '+mineDone+' 单）</b></div>';
+  h+='<div class="line"><span class="k">我接的单</span><b>'+took.length+' 单（已完成 '+tookDone+' 单）</b></div></div>';
+  function myOrderCard(o){
+    var st=(o.progress||'待接单');
+    var cls=(st==='已完成'?'ok':(st==='待接单'?'warn':''));
+    var r='<div class="myord" data-act="open-mine" data-id="'+o.id+'">';
+    r+='<div class="row1"><div class="mosum">'+esc(o.boss||'未填老板')+' · '+esc(o.items||'—')+'</div><div class="chip '+cls+'">'+esc(st)+'</div></div>';
+    r+='<div class="muted mosub">'+esc(o.date||'')+(o.worker?(' · 打手 '+esc(o.worker)):'')+' · ¥'+money(o.price)+(o.uid?(' · 单号 '+esc(o.uid)):'')+'</div>';
+    r+='</div>';
+    return r;
+  }
+  h+='<div class="card"><div class="h1" style="padding:0 0 6px">我点的单（'+mine.length+'）</div>';
+  if(!mine.length) h+='<div class="muted">'+(u.role==='admin'?'后台账号没有自己点的单，去放单台账看全部。':'还没点过单，去「点单」点一单，这里就能看到。')+'</div>';
+  else {
+    mine.slice(0,20).forEach(function(o){ h+=myOrderCard(o) });
+    if(mine.length>20) h+='<div class="muted" style="padding-top:8px">还有 '+(mine.length-20)+' 单，去台账看全部</div>';
+  }
+  h+='</div>';
+  h+='<div class="card"><div class="h1" style="padding:0 0 6px">我接的单（'+took.length+'）</div>';
+  if(!took.length) h+='<div class="muted">'+(u.role==='admin'?'后台账号没有自己接的单，去放单台账看全部。':'还没接过单，去「'+(u.role==='worker'?'接单':'放单台账')+'」接一单，这里就能看到。')+'</div>';
+  else {
+    took.slice(0,20).forEach(function(o){ h+=myOrderCard(o) });
+    if(took.length>20) h+='<div class="muted" style="padding-top:8px">还有 '+(took.length-20)+' 单，去台账看全部</div>';
+  }
+  h+='<div class="hint" style="padding:8px 0 0">已完成的单也在这里，点一条看详情。</div>';
+  h+='</div>';
+
+  if(u.role!=='admin'){
+    h+='<div class="card"><div class="h1" style="padding:0 0 8px">切换身份</div>';
+    h+='<div class="muted" style="margin-bottom:10px">老板可以看自己的单、自己点单；打手只能接单。</div>';
+    h+='<button class="btn '+(u.role==='worker'?'gold':'ghost')+' block" data-act="switch-role">'+(u.role==='worker'?'切成老板':'切成打手')+'</button></div>';
+  }
+
+  h+='<div class="card"><div class="h1" style="padding:0 0 6px">联机同步</div>';
+  h+='<div class="muted">和朋友填同一个房间码，就能看到同一批单。房间码自己定，比如 xiaofeiji888。连上后实时同步，谁改了单子对方马上能看到。</div>';
+  h+='<label>房间码</label><input value="'+esc(SYNC.room||state.tmp.room||'')+'" data-bind="room" placeholder="字母数字，4 位以上">';
+  h+='<div class="divider"></div><div class="btnrow">';
+  h+='<button class="btn gold sm" data-act="sync-on">'+(SYNC.room?'换到这个房间':'开启联机')+'</button>';
+  if(SYNC.room){
+    h+='<button class="btn sm" data-act="sync-now">马上同步</button>';
+    h+='<button class="btn ghost sm" data-act="sync-off">退出联机</button>';
+  }
+  h+='</div>';
+  if(SYNC.room) h+='<div class="hint" style="padding:10px 0 0">当前房间：<b class="mono">'+esc(SYNC.room)+'</b>　'+esc(state.syncMsg||(mq.open?'已连上 · 实时同步':'正在连接…'))+'</div>';
+  h+='</div>';
+
+  h+='<div class="card"><div class="h1" style="padding:0 0 6px">换皮肤</div>';
+  h+='<div class="skinrow">';
+  h+='<div class="skin s1 '+(skin==='gold'?'on':'')+'" data-act="skin" data-v="gold">红金</div>';
+  h+='<div class="skin s2 '+(skin==='black'?'on':'')+'" data-act="skin" data-v="black">黑金</div>';
+  h+='<div class="skin s3 '+(skin==='white'?'on':'')+'" data-act="skin" data-v="white">白色版</div>';
+  h+='</div></div>';
+
+  h+='<div class="card"><div class="h1" style="padding:0 0 6px">显示模式</div>';
+  h+='<div class="muted">电脑自动用左边竖排导航；手机自动回底部横条。想让手机也看到电脑版，地址末尾加 <b class="mono">#/PC</b>。</div>';
+  h+='<div class="divider"></div><button class="btn '+(FORCEPC?'gold':'ghost')+' block" data-act="pcswitch">'+(FORCEPC?'切回手机版':'切成电脑版')+'</button></div>';
+  h+='<div class="card"><div class="h1" style="padding:0 0 6px">备份 / 换手机</div>';
+  h+='<div class="muted">数据存在这台设备的浏览器里，清缓存就没了。备份码存到微信收藏，换手机粘回来就行。</div>';
+  h+='<div class="divider"></div><div class="btnrow">';
+  h+='<button class="btn gold sm" data-act="backup-copy">复制备份码</button>';
+  h+='<button class="btn sm" data-act="backup-file">下载备份文件</button>';
+  h+='<button class="btn ghost sm" data-act="import-open">导入备份</button>';
+  h+='</div>';
+  if(state.importing){
+    h+='<label>把备份码粘到这里</label><textarea data-bind="imp" placeholder="粘贴备份码…">'+esc(state.tmp.imp||'')+'</textarea>';
+    h+='<div class="btnrow"><button class="btn gold sm" data-act="import-do">导入</button><button class="btn ghost sm" data-act="import-cancel">取消</button></div>';
+  }
+  h+='</div>';
+
+  h+='<div class="card"><button class="btn ghost block" data-act="logout">退出登录</button>';
+  h+='<div class="divider"></div><button class="btn off block" data-act="reset">清空本机所有数据</button></div>';
+  h+='<div class="hint">到账 = 分成 + 奖金 − 扣罚；结算和提现都只是记账，不涉及真钱。</div>';
+  return h;
+}
+
+/* ===== 视图：改单（后台） ===== */
+function viewEdit(u){
+  var d=state.draft||{};
+  function inp(k,label,ph,im){ return '<label>'+label+'</label><input '+(im?'inputmode="decimal" ':'')+'data-draft="'+k+'" value="'+esc(d[k]==null?'':d[k])+'" placeholder="'+(ph||'')+'">' }
+  function sel(k,label,arr){ return '<label>'+label+'</label><select data-draft="'+k+'">'+arr.map(function(v){
+    return '<option value="'+esc(v)+'" '+(String(d[k])===String(v)?'selected':'')+'>'+esc(v)+'</option>';
+  }).join('')+'</select>' }
+  var h='<div class="hd"><div class="back" data-act="back">‹</div><div class="brand">'+(state.editId?'改单':'新放一单')+'</div></div>';
+  h+='<div class="card">';
+  h+=inp('boss','老板名','谁的单');
+  if(!state.editId) h+='<button class="btn ghost sm" style="margin-top:8px" data-act="fill-me">用我自己的账号名当老板名</button>';
+  h+=inp('player','玩家 / 联系','游戏 ID 或微信');
+  h+=sel('type','类型',['正常单','体验单']);
+  h+=sel('source','来源',SOURCES);
+  h+=inp('worker','打手','留空表示还没人接');
+  h+=inp('date','日期','2026-12-25');
+  h+=sel('progress','状态',PROGRESS);
+  h+=sel('pay','收款',PAYS);
+  h+=inp('price','单子金额','0',1);
+  h+=inp('share','打手分成','0',1);
+  h+=inp('bonus','奖金','0',1);
+  h+=sel('fine','是否扣罚',['否','是']);
+  h+=inp('fineMoney','扣罚金额','0',1);
+  h+=inp('items','服务摘要','新手体验 1次 / 上分 2局');
+  h+='<label>备注</label><textarea data-draft="note">'+esc(d.note||'')+'</textarea>';
+  h+='<div class="divider"></div><button class="btn block" data-act="save-order">保存</button></div>';
+  return h;
+}
+
+/* ===== 弹层：我的信息（换头像 / 改名字） ===== */
+function viewProfileSheet(u){
+  var av=u.avatar||'';
+  var ini=String(u.nick||u.account||'飞').slice(0,1);
+  var h='<div class="pmask"><div class="psheet">';
+  h+='<div class="h1" style="padding:0 0 10px">我的信息</div>';
+  h+='<div class="merow"><div class="meava" data-act="pick-avatar">'+(av?'<img src="'+av+'" alt="头像">':esc(ini))+'</div>';
+  h+='<div class="megrow"><div class="menick">'+esc(u.nick||u.account)+'</div><div class="muted">账号 '+esc(u.account)+'</div></div></div>';
+  h+='<button class="btn ghost sm block" data-act="pick-avatar">换头像</button>';
+  h+='<input type="file" id="avaFile" accept="image/*" style="display:none">';
+  h+='<label>名字</label><input data-bind="nick" maxlength="10" value="'+esc(state.tmp.nick!=null?state.tmp.nick:(u.nick||''))+'" placeholder="新名字，1-10 个字">';
+  h+='<div class="btnrow" style="margin-top:10px"><button class="btn gold sm" data-act="save-nick">保存名字</button><button class="btn ghost sm" data-act="profile-close">关闭</button></div>';
+  h+='<div class="hint" style="padding:8px 0 0">点上面头像可以换一张；改的是显示名字，登录账号不变。</div>';
+  h+='</div></div>';
+  return h;
+}
+
+/* ===== 外框 ===== */function tabbar(u){
+  var items=[];
+  var waiting=live().filter(function(o){return o.progress==='待接单'}).length;
+  if(u.role!=='worker') items.push({k:'order',t:'点单',i:'🎯'});
+  items.push({k:'index',t:u.role==='worker'?'接单':(u.role==='boss'?'我的单子':'放单'),i:'📋',badge:u.role==='worker'?waiting:0});
+  if(u.role!=='boss') items.push({k:'settle',t:'结算',i:'💰'});
+  items.push({k:'stats',t:'统计',i:'📊'});
+  items.push({k:'me',t:'我的',i:'👤'});
+  var cur=state.tab||defaultTab(u);
+  var h='<div class="tabbar"><div class="inner">';
+  items.forEach(function(it){
+    h+='<div class="tab '+(cur===it.k?'on':'')+'" data-act="tab" data-v="'+it.k+'"><span class="ic">'+it.i+'</span>'+it.t;
+    if(it.badge) h+='<span class="bdg">'+it.badge+'</span>';
+    h+='</div>';
+  });
+  h+='</div></div>';
+  return h;
+}
+function defaultTab(u){
+  if(state.tab) return state.tab;
+  return u.role==='worker'?'index':'order';
+}
+function viewFor(u,tab){
+  if(tab==='edit') return viewEdit(u);
+  if(tab==='detail') return viewDetail(u);
+  if(tab==='order') return viewOrder(u);
+  if(tab==='index') return viewIndex(u);
+  if(tab==='settle') return viewSettle(u);
+  if(tab==='stats') return viewStats(u);
+  if(tab==='me') return viewMe(u);
+  return viewIndex(u);
+}
+
+function render(){
+  var app=document.getElementById('app');
+  try{
+    document.body.className='sk-'+skin;
+    document.documentElement.className=FORCEPC?'forcepc':'';
+    applyPCZoom();
+    document.documentElement.style.background=(skin==='white'?'#f4f5f7':(skin==='black'?'#000000':'#120a0a'));
+  }catch(e){}
+  var u=meUser();
+  var html='';
+  if(!u){
+    state.tab=null;
+    html=viewLogin();
+  }else{
+    var tab=state.tab||defaultTab(u);
+    if(u.role==='worker'&&tab==='order') tab='index';
+    if(u.role==='boss'&&tab==='settle') tab='index';
+    html=viewFor(u,tab)+tabbar(u);
+    if(state.profileOpen) html+=viewProfileSheet(u);
+  }
+  app.innerHTML=html;
+  restoreFocus();
+}
+function restoreFocus(){
+  if(!state.focus) return;
+  var el=document.querySelector('[data-bind="'+state.focus+'"]');
+  if(el){
+    el.focus();
+    try{ var v=el.value; el.setSelectionRange(v.length,v.length) }catch(e){}
+  }
+  state.focus=null;
+}
+
+/* ===== 事件 ===== */
+document.addEventListener('input',function(e){
+  var el=e.target;
+  if(el.dataset&&el.dataset.bind){ state.tmp[el.dataset.bind]=el.value; }
+  if(el.dataset&&el.dataset.draft&&state.draft){ state.draft[el.dataset.draft]=el.value; }
+  if(el.id==='kw'){ state.keyword=el.value; state.focus='kw'; render(); }
+});
+document.addEventListener('change',function(e){
+  var el=e.target;
+  if(!el||el.id!=='avaFile') return;
+  var f=el.files&&el.files[0];
+  if(!f) return;
+  if(!/^image\//.test(f.type||'')){ el.value=''; return toast('要选图片') }
+  var u=meUser();
+  if(!u){ el.value=''; return }
+  var rd=new FileReader();
+  rd.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var S=160, cv=document.createElement('canvas'); cv.width=S; cv.height=S;
+        var ctx=cv.getContext('2d');
+        var m=Math.min(img.width,img.height), sx=(img.width-m)/2, sy=(img.height-m)/2;
+        ctx.drawImage(img,sx,sy,m,m,0,0,S,S);
+        u.avatar=cv.toDataURL('image/jpeg',0.82); saveUsers();
+        toast('头像换好了'); render();
+      }catch(err){ toast('这张图处理不了，换一张试试') }
+    };
+    img.onerror=function(){ toast('这张图打不开，换一张试试') };
+    img.src=rd.result;
+  };
+  rd.onerror=function(){ toast('读取失败，再选一次') };
+  rd.readAsDataURL(f);
+});
+
+document.addEventListener('click',function(e){
+  if(e.target&&e.target.classList&&e.target.classList.contains('pmask')){ state.profileOpen=false; state.tmp.nick=null; render(); return }
+  var t=e.target.closest?e.target.closest('[data-act]'):null;
+  if(!t) return;
+  var act=t.dataset.act, v=t.dataset.v, id=t.dataset.id, k=t.dataset.k, w=t.dataset.w;
+  var u=meUser();
+
+  if(act==='auth-mode'){ state.authMode=v; state.tmp={}; render(); return }
+  if(act==='pick-role'){ state.tmp.role=v; render(); return }
+  if(act==='admin-close'){ state.adminOpen=false; render(); return }
+
+  if(act==='do-register'){
+    var acc=(state.tmp.acc||'').trim(), pwd=(state.tmp.pwd||'').trim(), role=state.tmp.role||'boss';
+    if(acc.length<2) return toast('账号至少 2 个字');
+    if(pwd.length<3) return toast('密码至少 3 位');
+    if(users.some(function(x){return x.account===acc})) return toast('这个账号已经注册过了');
+    var nu={id:'U'+Date.now(),account:acc,pwd:pwd,role:role,nick:acc};
+    users.push(nu); saveUsers();
+    session={id:nu.id}; saveSession(); state.tmp={}; state.tab=null;
+    toast('注册成功，欢迎 '+acc); render(); return;
+  }
+  if(act==='do-login'){
+    var a=(state.tmp.acc||'').trim(), p=(state.tmp.pwd||'').trim();
+    var found=users.filter(function(x){return x.account===a})[0];
+    if(!found||found.role==='admin') return toast('账号不存在，先去注册');
+    if(found.pwd!==p) return toast('密码不对');
+    session={id:found.id}; saveSession(); state.tmp={}; state.tab=null;
+    toast('登录成功'); autoPull(); render(); return;
+  }
+  if(act==='do-admin'){
+    var a2=(state.tmp.acc2||'').trim(), p2=(state.tmp.pwd2||'').trim();
+    if(a2!=='houtai'||p2!=='houtai') return toast('后台账号或密码不对');
+    session={id:'U_ADMIN'}; saveSession(); state.adminOpen=false; state.tmp={}; state.tab=null;
+    toast('已进后台'); autoPull(); render(); return;
+  }
+  if(act==='quick-login'){
+    var q=users.filter(function(x){return String(x.id)===String(id)})[0];
+    if(!q||q.role==='admin') return toast('没有这个账号');
+    session={id:q.id}; saveSession(); state.tmp={}; state.tab=null;
+    toast('欢迎回来 '+(q.nick||q.account)); autoPull(); render(); return;
+  }
+  if(!u) return;
+  if(act==='tab'){
+    state.tab=v; state.keyword=''; state.limit=PAGE; state.tmp.nick=null; state.profileOpen=false; state.detailBack=null;
+    if(v!=='detail') state.detailId=null;
+    if(v==='index'||v==='settle') autoPull();
+    render(); return;
+  }
+  if(act==='open-mine'){ state.detailId=id; state.expand=false; state.bonusOpen=false; state.detailBack='me'; state.tab='detail'; render(); return }
+  if(act==='back'){ state.tab=state.detailBack||'index'; state.detailBack=null; state.expand=false; state.bonusOpen=false; render(); return }
+  if(act==='expand'){ state.expand=!state.expand; render(); return }
+
+  if(act==='cat'){ state.catKey=v; render(); return }
+  if(act==='plus'||act==='minus'){
+    var n=Number(state.cart[k])||0;
+    var g0=allGoods().filter(function(g){return g.id===k})[0];
+    if(act==='plus'&&g0&&g0.once&&n>=1){ toast('体验单只能点 1 个'); return }
+    state.cart[k]=Math.max(0,act==='plus'?n+1:n-1);
+    render(); return;
+  }
+  if(act==='submit-order'){
+    var pickedG=allGoods().filter(function(g){return (Number(state.cart[g.id])||0)>0});
+    if(!pickedG.length) return toast('先选一个单');
+    var totalG=pickedG.reduce(function(s,g){return s+g.price*(Number(state.cart[g.id])||0)},0);
+    var itemsG=pickedG.map(function(g){ return ZONE+'·'+g.cat+' '+g.w+'×'+(Number(state.cart[g.id])||0) }).join(' / ');
+    var idsG=pickedG.map(function(g){return g.id});
+    var _um=usedOnce(u.account);
+    for(var _i=0;_i<idsG.length;_i++){ if(_um[idsG[_i]]) return toast('这个体验单一人只能点一次'); }
+for(var _j=0;_j<pickedG.length;_j++){ if(pickedG[_j].once&&(Number(state.cart[pickedG[_j].id])||0)>1) return toast('体验单只能点 1 个'); }
+    var bossG=(state.tmp.boss||'').trim();
+    if(!bossG) return toast('填一下老板名');
+    createOrder({
+      owner:u.account, boss:bossG, player:(state.tmp.player||'').trim(), items:itemsG,
+      goodsIds:idsG,
+      type:totalG===0?'体验单':'正常单',
+      price:totalG, share:Math.round(totalG*0.7), source:'网页点单', note:(state.tmp.note||'').trim()
+    });
+    state.cart={}; state.tmp={}; state.tab='index'; state.limit=PAGE;
+    toast('下好一单，已进台账'); render(); return;
+  }
+  if(act==='clear-search'){ state.keyword=''; render(); return }
+  if(act==='src'){ state.src=v; state.limit=PAGE; render(); return }
+  if(act==='more'){ state.limit+=PAGE; render(); return }
+  if(act==='new-order'){
+    if(u.role!=='admin') return toast('只有后台能放单');
+    state.editId=null; state.draft={boss:'',player:'',type:'正常单',source:'网页点单',worker:'',date:today(),progress:'待接单',pay:'未收款',price:'',share:'',bonus:'0',fine:'否',fineMoney:'0',items:'',note:''};
+    state.tab='edit'; render(); return;
+  }
+  if(act==='fill-me'){ state.draft.boss=u.account; render(); return }
+  if(act==='open'){
+    if(u.role==='admin'){
+      var od=findOrder(id);
+      state.editId=od.id; state.draft=JSON.parse(JSON.stringify(od)); state.tab='edit'; render(); return;
+    }
+    state.detailId=id; state.expand=false; state.bonusOpen=false; state.detailBack=null; state.tab='detail'; render(); return;
+  }
+  if(act==='edit'){
+    var oe=findOrder(id);
+    state.editId=oe.id; state.draft=JSON.parse(JSON.stringify(oe)); state.tab='edit'; state.bonusOpen=false; render(); return;
+  }
+  if(act==='save-order'){
+    var d=state.draft||{};
+    if(!(d.boss||'').trim()) return toast('老板名不能空');
+    var num=function(x){var n=Number(x);return isNaN(n)?0:n};
+    var patch={boss:(d.boss||'').trim(),player:d.player||'',items:d.items||'',type:d.type||'正常单',
+      source:d.source||'网页点单',worker:(d.worker||'').trim(),date:d.date||today(),
+      progress:d.progress||'待接单',pay:d.pay||'未收款',price:num(d.price),share:num(d.share),
+      bonus:num(d.bonus),fine:d.fine||'否',fineMoney:num(d.fineMoney),note:d.note||''};
+    if(state.editId){
+      var ot=findOrder(state.editId);
+      for(var kk in patch){ ot[kk]=patch[kk] }
+      touch(ot); toast('改好了');
+    }else{
+      patch.owner=u.account;
+      createOrder(patch); toast('放好一单');
+    }
+    state.draft=null; state.editId=null; state.tab='index'; render(); return;
+  }
+  if(act==='del'){
+    if(u.role!=='admin') return toast('只有后台能删单');
+    var odd=findOrder(id);
+    odd.del=true; touch(odd);
+    state.tab='index'; state.detailId=null; state.expand=false;
+    toast('删掉了（联机的话对方也会消失）'); render(); return;
+  }
+  if(act==='take'){
+    var otk=findOrder(id);
+    if(!otk) return;
+    if(u.role!=='worker') return toast('只有打手能接单');
+    if(otk.worker) return toast('这单已经被 '+otk.worker+' 接了');
+    if(otk.progress!=='待接单') return toast('这单已经不在待接状态');
+    otk.worker=u.account; otk.progress='进行中'; touch(otk);
+    toast('接单成功'); state.tab='index'; render(); return;
+  }
+  if(act==='progress'){
+    var op=findOrder(id);
+    var idx=PROGRESS.indexOf(op.progress);
+    op.progress=PROGRESS[(idx+1)%PROGRESS.length]; touch(op);
+    toast('进度改成 '+op.progress); render(); return;
+  }
+  if(act==='pay'){
+    var opy=findOrder(id);
+    var iy=PAYS.indexOf(opy.pay);
+    opy.pay=PAYS[(iy+1)%PAYS.length]; touch(opy);
+    toast('收款改成 '+opy.pay); render(); return;
+  }
+  if(act==='bonus'){ state.bonusOpen=!state.bonusOpen; state.tmp.bam=''; state.tmp.breason=''; render(); return }
+  if(act==='bonus-cancel'){ state.bonusOpen=false; render(); return }
+  if(act==='bonus-save'){
+    if(u.role!=='admin') return toast('只有后台能发奖金');
+    var amt=Number(state.tmp.bam);
+    if(!amt||amt<=0) return toast('填个金额');
+    var ob=findOrder(id); ob.bonus=(Number(ob.bonus)||0)+amt; ob.bonusNote=state.tmp.breason||'';
+    touch(ob); state.bonusOpen=false; state.tmp.bam=''; state.tmp.breason='';
+    toast('发了 ¥'+money(amt)+' 奖金'); render(); return;
+  }
+
+  if(act==='settle-all'){
+    if(u.role!=='admin') return toast('只有后台能结清');
+    var cnt=0, sum=0;
+    live().forEach(function(o){
+      if(o.worker===w&&!o.settled){ o.settled=true; o.upd=Date.now(); cnt++; sum+=real(o) }
+    });
+    saveOrders(); queuePush();
+    toast('结了 '+cnt+' 单，共 ¥'+money(sum));
+    render(); return;
+  }
+  if(act==='withdraw-open'){ state.withdrawOpen=true; state.tmp.wamt=''; render(); return }
+  if(act==='withdraw-cancel'){ state.withdrawOpen=false; render(); return }
+  if(act==='withdraw-do'){
+    if(u.role!=='worker') return toast('只有打手能提现');
+    var g=settleGroups(u)[0];
+    var wd=withdraws.filter(function(x){return x.worker===u.account});
+    var out=wd.reduce(function(s,x){return s+(Number(x.amount)||0)},0);
+    var bal=g?Math.max(0,g.done-out):0;
+    var am=Number(state.tmp.wamt);
+    if(!am||am<=0) return toast('填个金额');
+    if(am>bal) return toast('超出可提现的 ¥'+money(bal));
+    withdraws.push({id:'W'+Date.now(),worker:u.account,amount:am,time:nowStr()});
+    saveWithdraws(); state.withdrawOpen=false; state.tmp.wamt='';
+    toast('模拟提现 ¥'+money(am)+'（不是真钱）'); render(); return;
+  }
+
+  if(act==='switch-role'){
+    if(u.role==='admin') return toast('后台身份不能切换');
+    u.role=(u.role==='worker'?'boss':'worker'); saveUsers();
+    state.tab=null; toast('现在是'+(u.role==='worker'?'打手':'老板')); render(); return;
+  }
+
+  if(act==='profile-open'){ state.profileOpen=true; state.tmp.nick=null; render(); return }
+  if(act==='profile-close'){ state.profileOpen=false; state.tmp.nick=null; render(); return }
+  if(act==='pick-avatar'){ var fEl=document.getElementById('avaFile'); if(fEl) fEl.click(); return }
+  if(act==='save-nick'){
+    var nk=String(state.tmp.nick!=null?state.tmp.nick:(u.nick||'')).trim();
+    if(!nk) return toast('名字不能空');
+    if(nk.length>10) return toast('名字最多 10 个字');
+    if(nk===u.nick) return toast('名字没变');
+    u.nick=nk; saveUsers(); state.tmp.nick=null;
+    toast('名字改好了'); render(); return;
+  }
+
+  if(act==='skin'){ skin=v; save(KEY.skin,skin); render(); return }
+
+  if(act==='pcswitch'){
+    FORCEPC=!FORCEPC;
+    try{
+      if(FORCEPC){ location.hash='/PC' }
+      else{ history.replaceState(null,'',location.pathname+location.search) }
+    }catch(e){}
+    render(); return;
+  }
+
+  if(act==='sync-on'){
+    var room=((state.tmp.room||'').trim())||SYNC.room;
+    room=room.replace(/[^\w\-]/g,'');
+    if(room.length<4) return toast('房间码至少 4 位');
+    syncClose();
+    SYNC.room=room; SYNC.auto=true; saveSync();
+    state.tmp.room=''; state.syncMsg='正在连接…';
+    toast('已进房间 '+SYNC.room); render(); syncOpen(); return;
+  }
+  if(act==='sync-now'){ pullNow(); if(mq.open) pushNow(true); render(); return }
+  if(act==='sync-off'){ syncClose(); SYNC.room=''; saveSync(); state.syncMsg=''; toast('已退出联机'); render(); return }
+
+  if(act==='backup-copy'){
+    var code='XFB1:'+b64enc(JSON.stringify({orders:orders,withdraws:withdraws}));
+    copyText(code).then(function(){ toast('备份码已复制，存微信收藏里') },function(){ toast('复制失败，试试下载文件') });
+    return;
+  }
+  if(act==='backup-file'){
+    try{
+      var blob=new Blob([JSON.stringify({orders:orders,withdraws:withdraws,version:VERSION},null,2)],{type:'application/json'});
+      var a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download='小飞机电竞备份-'+today()+'.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      toast('开始下载备份文件');
+    }catch(e){ toast('下载不了，用复制备份码') }
+    return;
+  }
+  if(act==='import-open'){ state.importing=true; render(); return }
+  if(act==='import-cancel'){ state.importing=false; state.tmp.imp=''; render(); return }
+  if(act==='import-do'){
+    var raw=(state.tmp.imp||'').trim();
+    if(!raw) return toast('先粘贴备份码');
+    try{
+      var payload=null;
+      if(raw.indexOf('XFB1:')===0) payload=JSON.parse(b64dec(raw.slice(5)));
+      else payload=JSON.parse(raw);
+      var arr=payload.orders||[];
+      var n=mergeRemote(arr);
+      if(payload.withdraws){ payload.withdraws.forEach(function(x){ withdraws.push(x) }); saveWithdraws() }
+      state.importing=false; state.tmp.imp='';
+      toast('导进来了，合并 '+n+' 条'); render();
+    }catch(err){ toast('备份码不对，检查一下') }
+    return;
+  }
+
+  if(act==='logout'){ session=null; saveSession(); state.tab=null; state.tmp={}; state.cart={}; state.profileOpen=false; render(); return }
+  if(act==='reset'){
+    if(!confirm('清空这台设备上的所有账号和单子？清了就回不来了')) return;
+    users=[{id:'U_ADMIN',account:'houtai',pwd:'houtai',role:'admin',nick:'后台'}];
+    orders=[]; withdraws=[]; session=null;
+    saveUsers(); saveOrders(); saveWithdraws(); saveSession(); state.tab=null; render();
+    toast('已清空'); return;
+  }
+});
+
+/* ===== 工具：复制与备份码 ===== */
+function copyText(txt){
+  return new Promise(function(res,rej){
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(res,function(){ res(fallbackCopy(txt)) });
+      }else{ res(fallbackCopy(txt)) }
+    }catch(e){ rej(e) }
+  });
+}
+function fallbackCopy(txt){
+  var ta=document.createElement('textarea');
+  ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  var ok=false;
+  try{ ok=document.execCommand('copy') }catch(e){}
+  ta.remove();
+  if(!ok) throw new Error('copy failed');
+  return ok;
+}
+function b64enc(str){
+  return btoa(unescape(encodeURIComponent(str))).replace(/=+$/,'');
+}
+function b64dec(str){
+  var s=str.replace(/\s/g,'');
+  while(s.length%4) s+='=';
+  return decodeURIComponent(escape(atob(s)));
+}
+
+/* 长按 ✈ 或连点标题 5 下 → 后台入口 */
+var lpTimer=null;
+document.addEventListener('pointerdown',function(e){
+  var lg=e.target.closest&&e.target.closest('#logo');
+  if(!lg) return;
+  lpTimer=setTimeout(function(){ state.adminOpen=true; state.authMode='login'; render() },700);
+});
+['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+  document.addEventListener(ev,function(){ if(lpTimer){ clearTimeout(lpTimer); lpTimer=null } });
+});
+document.addEventListener('click',function(e){
+  var br=e.target.closest&&e.target.closest('#brand');
+  if(!br) return;
+  var now=Date.now();
+  if(now-state.tapT>1500) state.taps=0;
+  state.tapT=now; state.taps++;
+  if(state.taps>=5){ state.taps=0; state.adminOpen=true; render() }
+});
+
+/* 单号点一下复制 */
+document.addEventListener('click',function(e){
+  if(!e.target.closest) return;
+  var line=e.target.closest('.uidline');
+  if(!line) return;
+  var o=findOrder(state.detailId);
+  if(!o) return;
+  copyText(o.uid||'').then(function(){ toast('单号已复制') },function(){ toast('复制不了，手动记吧') });
+});
+
+
+/* 地址栏 #/PC 切换 */
+window.addEventListener('resize',function(){ applyPCZoom() });
+window.addEventListener('hashchange',function(){
+  var v=/pc/.test((location.hash||'').toLowerCase());
+  if(v!==FORCEPC){ FORCEPC=v; render() }
+});
+/* 启动 */
+render();
+if(SYNC.room){ setTimeout(function(){ syncOpen() },300) }
+})();
+</script>
+</body>
+</html>
