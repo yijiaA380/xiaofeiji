@@ -296,8 +296,7 @@ function usedOnce(acc){
 }
 var SOURCES=['网页点单','QQ','微信','平台派单','熟人介绍','其他'];
 var PROGRESS=['待接单','进行中','已完成','已取消','售后'];
-var PAYS=['未收款','定金','部分收款','已收款','已退款'];
-var VERSION='W0.26';
+var VERSION='W0.29';
 var FORCEPC=(function(){
   var h=(location.hash||'').toLowerCase(), s=(location.search||'').toLowerCase(), p=(location.pathname||'').toLowerCase();
   return /pc/.test(h)||/[?&]pc(=1|&|$)/.test(s)||/\/pc\/?$/.test(p);
@@ -612,7 +611,7 @@ function createOrder(o){
   var id=Date.now()+Math.floor(Math.random()*900);
   var rec={id:id,uid:'XF'+String(id).slice(-6),owner:(o.owner||''),boss:o.boss||'',player:o.player||'',
     items:o.items||'',type:o.type||'正常单',worker:o.worker||'',date:o.date||today(),
-    progress:o.progress||'待接单',pay:o.pay||'未收款',source:o.source||'网页点单',
+    progress:o.progress||'待接单',source:o.source||'网页点单',
     goodsIds:o.goodsIds||[],price:Number(o.price)||0,share:Number(o.share)||0,bonus:0,bonusNote:'',
     fine:'否',fineMoney:0,note:o.note||'',settled:false,del:false,upd:Date.now()};
   orders.unshift(rec); saveOrders(); queuePush(); return rec;
@@ -746,7 +745,6 @@ function viewDetail(u){
     h+='<div class="line"><span class="k">玩家 / 联系</span><b>'+esc(o.player||'—')+'</b></div>';
     h+='<div class="line"><span class="k">类型</span><b>'+esc(o.type)+'</b></div>';
     h+='<div class="line"><span class="k">日期</span><b>'+esc(o.date)+'</b></div>';
-    h+='<div class="line"><span class="k">收款</span><b>'+esc(o.pay)+'</b></div>';
     h+='<div class="line"><span class="k">来源</span><b>'+esc(o.source)+'</b></div>';
     h+='<div class="line"><span class="k">分成</span><b>¥'+money(o.share)+'</b></div>';
     h+='<div class="line"><span class="k">奖金</span><b style="color:#f0c354">¥'+money(o.bonus)+(o.bonusNote?('（'+esc(o.bonusNote)+'）'):'')+'</b></div>';
@@ -762,16 +760,18 @@ function viewDetail(u){
   var canTake=(u.role==='worker'&&o.progress==='待接单'&&!o.worker);
   var canHandle=(u.role==='worker'&&o.worker===u.account&&o.progress!=='已完成'&&o.progress!=='已取消');
   var isAdmin=(u.role==='admin');
+  var isOwner=!!o.owner&&(o.owner===u.account||(u.id&&o.owner===u.id)||(u.nick&&o.owner===u.nick));
+  var canFinish=(isAdmin||(u.role==='worker'&&o.worker===u.account)||isOwner)&&o.progress!=='已完成';
   h+='<div class="actions"><div class="btnrow">';
   if(canTake) h+='<button class="btn block" data-act="take" data-id="'+o.id+'">⚡ 接这一单</button>';
   else if(u.role==='worker'&&o.worker&&!canHandle) h+='<button class="btn off block">已被 '+esc(o.worker)+' 接走</button>';
-  else if(canHandle) h+='<button class="btn block" data-act="progress" data-id="'+o.id+'">更新进度（现在是'+esc(o.progress)+'）</button>';
+  if(canFinish) h+='<button class="btn block" data-act="finish" data-id="'+o.id+'">✅ 结单</button>';
+  if(o.progress==='已完成') h+='<div class="muted center" style="padding:4px 0">这单已经结完了</div>';
   if(isAdmin){
     h+='<button class="btn gold" data-act="bonus" data-id="'+o.id+'">🎁 发奖金</button>';
     h+='<button class="btn ghost" data-act="edit" data-id="'+o.id+'">改这一单</button>';
     h+='<button class="btn off" data-act="del" data-id="'+o.id+'">删掉这一单</button>';
   }
-  if(canHandle||isAdmin) h+='<button class="btn ghost" data-act="pay" data-id="'+o.id+'">改收款（'+(o.pay||'未收款')+'）</button>';
   h+='</div>';
   if(state.bonusOpen&&isAdmin){
     h+='<div class="card" style="margin:12px 0 0"><label>奖金金额</label><input inputmode="decimal" data-bind="bam" value="'+esc(state.tmp.bam||'')+'" placeholder="比如 20">';
@@ -877,6 +877,34 @@ function viewStats(u){
 }
 
 /* ===== 视图：我的（联机 / 皮肤 / 备份） ===== */
+function myOrderCard(o){
+  var st=(o.progress||'待接单');
+  var cls=(st==='已完成'?'ok':(st==='待接单'?'warn':''));
+  var r='<div class="myord" data-act="open-mine" data-id="'+o.id+'">';
+  r+='<div class="row1"><div class="mosum">'+esc(o.boss||'未填老板')+' · '+esc(o.items||'—')+'</div><div class="chip '+cls+'">'+esc(st)+'</div></div>';
+  r+='<div class="muted mosub">'+esc(o.date||'')+(o.worker?(' · 打手 '+esc(o.worker)):'')+' · ¥'+money(o.price)+(o.uid?(' · 单号 '+esc(o.uid)):'')+'</div>';
+  r+='</div>';
+  return r;
+}
+function viewMineList(u){
+  var kind=state.mineKind==='taken'?'taken':'my';
+  var title=kind==='taken'?'我接的单':'我点的单';
+  var list=live().filter(kind==='taken'
+    ? function(o){return o.worker===u.account||(u.nick&&o.worker===u.nick)}
+    : function(o){return o.owner===u.account||(u.id&&o.owner===u.id)||(u.nick&&o.owner===u.nick)});
+  var h='<div class="hd"><div class="back" data-act="back">‹</div><div class="brand" style="margin-left:8px">'+title+'</div></div>';
+  h+='<div class="card"><div class="h1" style="padding:0 0 6px">'+title+'（'+list.length+'）</div>';
+  if(!list.length){
+    h+='<div class="muted">'+(kind==='taken'
+      ? (u.role==='admin'?'后台账号没有自己接的单，去放单台账看全部。':'还没接过单，去「'+(u.role==='worker'?'接单':'放单台账')+'」接一单，这里就能看到。')
+      : (u.role==='admin'?'后台账号没有自己点的单，去放单台账看全部。':'还没点过单，去「点单」点一单，这里就能看到。'))+'</div>';
+  }else{
+    list.forEach(function(o){ h+=myOrderCard(o) });
+    h+='<div class="hint" style="padding:8px 0 0">已完成的单也在这里，点一条看详情。</div>';
+  }
+  h+='</div>';
+  return h;
+}
 function viewMe(u){
   var h='<div class="hd"><div class="logo">✈</div><div class="brand">我的</div></div>';
   var av=u.avatar||'';
@@ -890,35 +918,10 @@ function viewMe(u){
   h+='<div class="line"><span class="k">版本</span><b>网页版 '+VERSION+'</b></div>';
   var mine=live().filter(function(o){return o.owner===u.account||(u.id&&o.owner===u.id)||(u.nick&&o.owner===u.nick)});
   var took=live().filter(function(o){return o.worker===u.account||(u.nick&&o.worker===u.nick)});
-  var mineDone=mine.filter(function(o){return o.progress==='已完成'}).length;
-  var tookDone=took.filter(function(o){return o.progress==='已完成'}).length;
-  h+='<div class="line"><span class="k">我点的单</span><b>'+mine.length+' 单（已完成 '+mineDone+' 单）</b></div>';
-  h+='<div class="line"><span class="k">我接的单</span><b>'+took.length+' 单（已完成 '+tookDone+' 单）</b></div></div>';
-  function myOrderCard(o){
-    var st=(o.progress||'待接单');
-    var cls=(st==='已完成'?'ok':(st==='待接单'?'warn':''));
-    var r='<div class="myord" data-act="open-mine" data-id="'+o.id+'">';
-    r+='<div class="row1"><div class="mosum">'+esc(o.boss||'未填老板')+' · '+esc(o.items||'—')+'</div><div class="chip '+cls+'">'+esc(st)+'</div></div>';
-    r+='<div class="muted mosub">'+esc(o.date||'')+(o.worker?(' · 打手 '+esc(o.worker)):'')+' · ¥'+money(o.price)+(o.uid?(' · 单号 '+esc(o.uid)):'')+'</div>';
-    r+='</div>';
-    return r;
-  }
-  h+='<div class="card"><div class="h1" style="padding:0 0 6px">我点的单（'+mine.length+'）</div>';
-  if(!mine.length) h+='<div class="muted">'+(u.role==='admin'?'后台账号没有自己点的单，去放单台账看全部。':'还没点过单，去「点单」点一单，这里就能看到。')+'</div>';
-  else {
-    mine.slice(0,20).forEach(function(o){ h+=myOrderCard(o) });
-    if(mine.length>20) h+='<div class="muted" style="padding-top:8px">还有 '+(mine.length-20)+' 单，去台账看全部</div>';
-  }
+  h+='<div class="card"><div class="h1" style="padding:0 0 8px">我的订单</div>';
+  h+='<button class="btn ghost block" style="margin-bottom:10px;text-align:left" data-act="open-mine-list" data-v="my">📋 我点的单　'+mine.length+' 单　›</button>';
+  h+='<button class="btn ghost block" style="text-align:left" data-act="open-mine-list" data-v="taken">🛠 我接的单　'+took.length+' 单　›</button>';
   h+='</div>';
-  h+='<div class="card"><div class="h1" style="padding:0 0 6px">我接的单（'+took.length+'）</div>';
-  if(!took.length) h+='<div class="muted">'+(u.role==='admin'?'后台账号没有自己接的单，去放单台账看全部。':'还没接过单，去「'+(u.role==='worker'?'接单':'放单台账')+'」接一单，这里就能看到。')+'</div>';
-  else {
-    took.slice(0,20).forEach(function(o){ h+=myOrderCard(o) });
-    if(took.length>20) h+='<div class="muted" style="padding-top:8px">还有 '+(took.length-20)+' 单，去台账看全部</div>';
-  }
-  h+='<div class="hint" style="padding:8px 0 0">已完成的单也在这里，点一条看详情。</div>';
-  h+='</div>';
-
   if(u.role!=='admin'){
     h+='<div class="card"><div class="h1" style="padding:0 0 8px">切换身份</div>';
     h+='<div class="muted" style="margin-bottom:10px">老板可以看自己的单、自己点单；打手只能接单。</div>';
@@ -984,7 +987,6 @@ function viewEdit(u){
   h+=inp('worker','打手','留空表示还没人接');
   h+=inp('date','日期','2026-12-25');
   h+=sel('progress','状态',PROGRESS);
-  h+=sel('pay','收款',PAYS);
   h+=inp('price','单子金额','0',1);
   h+=inp('share','打手分成','0',1);
   h+=inp('bonus','奖金','0',1);
@@ -992,7 +994,9 @@ function viewEdit(u){
   h+=inp('fineMoney','扣罚金额','0',1);
   h+=inp('items','服务摘要','新手体验 1次 / 上分 2局');
   h+='<label>备注</label><textarea data-draft="note">'+esc(d.note||'')+'</textarea>';
-  h+='<div class="divider"></div><button class="btn block" data-act="save-order">保存</button></div>';
+  h+='<div class="divider"></div>';
+  if(state.editId && (d.progress||'待接单')!=='已完成') h+='<button class="btn block" style="margin-bottom:12px" data-act="finish-edit">✅ 一键结单</button>';
+  h+='<button class="btn block" data-act="save-order">保存</button></div>';
   return h;
 }
 
@@ -1038,6 +1042,7 @@ function defaultTab(u){
 function viewFor(u,tab){
   if(tab==='edit') return viewEdit(u);
   if(tab==='detail') return viewDetail(u);
+  if(tab==='mine') return viewMineList(u);
   if(tab==='order') return viewOrder(u);
   if(tab==='index') return viewIndex(u);
   if(tab==='settle') return viewSettle(u);
@@ -1162,8 +1167,9 @@ document.addEventListener('click',function(e){
     if(v==='index'||v==='settle') autoPull();
     render(); return;
   }
-  if(act==='open-mine'){ state.detailId=id; state.expand=false; state.bonusOpen=false; state.detailBack='me'; state.tab='detail'; render(); return }
-  if(act==='back'){ state.tab=state.detailBack||'index'; state.detailBack=null; state.expand=false; state.bonusOpen=false; render(); return }
+  if(act==='open-mine'){ state.detailId=id; state.expand=false; state.bonusOpen=false; state.detailBack=(state.tab==='mine'?'mine':'me'); state.tab='detail'; render(); return }
+  if(act==='open-mine-list'){ state.mineKind=(v==='taken'?'taken':'my'); state.tab='mine'; state.detailBack=null; render(); return }
+  if(act==='back'){ state.tab=(state.tab==='mine')?'me':(state.detailBack||'index'); state.detailBack=null; state.expand=false; state.bonusOpen=false; render(); return }
   if(act==='expand'){ state.expand=!state.expand; render(); return }
 
   if(act==='cat'){ state.catKey=v; render(); return }
@@ -1199,7 +1205,7 @@ for(var _j=0;_j<pickedG.length;_j++){ if(pickedG[_j].once&&(Number(state.cart[pi
   if(act==='more'){ state.limit+=PAGE; render(); return }
   if(act==='new-order'){
     if(u.role!=='admin') return toast('只有后台能放单');
-    state.editId=null; state.draft={boss:'',player:'',type:'正常单',source:'网页点单',worker:'',date:today(),progress:'待接单',pay:'未收款',price:'',share:'',bonus:'0',fine:'否',fineMoney:'0',items:'',note:''};
+    state.editId=null; state.draft={boss:'',player:'',type:'正常单',source:'网页点单',worker:'',date:today(),progress:'待接单',price:'',share:'',bonus:'0',fine:'否',fineMoney:'0',items:'',note:''};
     state.tab='edit'; render(); return;
   }
   if(act==='fill-me'){ state.draft.boss=u.account; render(); return }
@@ -1214,13 +1220,22 @@ for(var _j=0;_j<pickedG.length;_j++){ if(pickedG[_j].once&&(Number(state.cart[pi
     var oe=findOrder(id);
     state.editId=oe.id; state.draft=JSON.parse(JSON.stringify(oe)); state.tab='edit'; state.bonusOpen=false; render(); return;
   }
+  if(act==='finish-edit'){
+    if(u.role!=='admin') return toast('只有后台能在这里结单');
+    var ofe=findOrder(state.editId);
+    if(!ofe) return;
+    if(ofe.progress==='已完成') return toast('这单已经结过了');
+    ofe.progress='已完成'; touch(ofe);
+    state.draft=null; state.editId=null; state.tab='index';
+    toast('已结单'); render(); return;
+  }
   if(act==='save-order'){
     var d=state.draft||{};
     if(!(d.boss||'').trim()) return toast('老板名不能空');
     var num=function(x){var n=Number(x);return isNaN(n)?0:n};
     var patch={boss:(d.boss||'').trim(),player:d.player||'',items:d.items||'',type:d.type||'正常单',
       source:d.source||'网页点单',worker:(d.worker||'').trim(),date:d.date||today(),
-      progress:d.progress||'待接单',pay:d.pay||'未收款',price:num(d.price),share:num(d.share),
+      progress:d.progress||'待接单',price:num(d.price),share:num(d.share),
       bonus:num(d.bonus),fine:d.fine||'否',fineMoney:num(d.fineMoney),note:d.note||''};
     if(state.editId){
       var ot=findOrder(state.editId);
@@ -1248,17 +1263,16 @@ for(var _j=0;_j<pickedG.length;_j++){ if(pickedG[_j].once&&(Number(state.cart[pi
     otk.worker=u.account; otk.progress='进行中'; touch(otk);
     toast('接单成功'); state.tab='index'; render(); return;
   }
-  if(act==='progress'){
-    var op=findOrder(id);
-    var idx=PROGRESS.indexOf(op.progress);
-    op.progress=PROGRESS[(idx+1)%PROGRESS.length]; touch(op);
-    toast('进度改成 '+op.progress); render(); return;
-  }
-  if(act==='pay'){
-    var opy=findOrder(id);
-    var iy=PAYS.indexOf(opy.pay);
-    opy.pay=PAYS[(iy+1)%PAYS.length]; touch(opy);
-    toast('收款改成 '+opy.pay); render(); return;
+  if(act==='finish'){
+    var ofn=findOrder(id);
+    if(!ofn) return;
+    if(ofn.progress==='已完成') return toast('这单已经结过了');
+    var isAdminF=(u.role==='admin');
+    var isWorkerF=(u.role==='worker'&&ofn.worker===u.account);
+    var isOwnerF=!!ofn.owner&&(ofn.owner===u.account||(u.id&&ofn.owner===u.id)||(u.nick&&ofn.owner===u.nick));
+    if(!(isAdminF||isWorkerF||isOwnerF)) return toast('只有老板、打手或后台能结单');
+    ofn.progress='已完成'; touch(ofn);
+    toast('已结单'); render(); return;
   }
   if(act==='bonus'){ state.bonusOpen=!state.bonusOpen; state.tmp.bam=''; state.tmp.breason=''; render(); return }
   if(act==='bonus-cancel'){ state.bonusOpen=false; render(); return }
